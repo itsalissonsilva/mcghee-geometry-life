@@ -1,10 +1,10 @@
-// Render the six initial orientations for instant loading without a graphics API.
+// Render each preset and the map illustrations from the interactive models.
 // Run with Node 22 or later from the project directory.
 const fs = require('node:fs')
 const zlib = require('node:zlib')
 const vm = require('node:vm')
-const source = ['shell','forms'].map(name => fs.readFileSync('dist/'+name+'.js','utf8')).join('\n')
-const {Shell,forms} = vm.runInThisContext(source+'\n;({Shell,forms})')
+const source = ['shell','forms','growth','bio'].map(name => fs.readFileSync('dist/'+name+'.js','utf8')).join('\n')
+const Bio = vm.runInThisContext(source+'\n;Bio')
 const int = n => {
   const b = Buffer.alloc(4)
   b.writeUInt32BE(n)
@@ -14,7 +14,7 @@ const block = (tag,body) => {
   const bytes = Buffer.concat([Buffer.from(tag),body])
   return Buffer.concat([int(body.length), bytes, int(zlib.crc32(bytes))])
 }
-function cache(form, size, path) {
+function cache(kind, form, size, path) {
   const canvas = {
     width:size, height:size,
     getContext:()=>({
@@ -32,10 +32,11 @@ function cache(form, size, path) {
           for(let y=0;y<unit;y++)canvas.data.set(data.subarray(y*unit*4,(y+1)*unit*4),((j*unit+y)*size+i*unit)*4)
         }
       })}
-      const w=4.5-(j+.5)/4*3.35, d=.02+(i+.5)/6*.78
-      Shell.render(target,{w,d,t:0,rib:0},{pitch:-.12,yaw:-.1,roll:0,zoom:1})
+      const p=Bio.at(kind,(i+.5)/6,1-(j+.5)/4)
+      const view=kind==='shell'?{pitch:-.12,yaw:-.1,roll:0,zoom:1}:Bio.view(kind,p)
+      Bio.render(target,kind,p,view,'detail')
     }
-  } else Shell.render(canvas,form,Shell.viewFor(form.t),'detail')
+  } else Bio.render(canvas,kind,form,Bio.view(kind,form),'detail')
   const data = Buffer.from(canvas.data.buffer), stride = size*4
   const pix = Buffer.alloc((stride+1)*size)
   for(let y=0;y<size;y++)
@@ -48,7 +49,12 @@ function cache(form, size, path) {
 }
 fs.mkdirSync('dist/models',{recursive:true})
 const wanted = process.argv.slice(2)
-const subset = forms.filter(form=>!wanted.length||wanted.includes(form.id))
-if(!wanted.length||wanted.includes('atlas'))cache({map:true},900,'atlas')
-for(const form of subset) cache(form,156,form.id+'-small')
-for(const form of subset) cache(form,form.id==='ammonite'?1160:900,form.id)
+for(const [kind,group] of Object.entries(Bio.groups)){
+  const selected=id=>!wanted.length||wanted.includes(kind)||wanted.includes(id)
+  const name=kind==='shell'?'atlas':kind+'-atlas'
+  if(selected(name))cache(kind,{map:true},900,name)
+  for(const form of group.presets.filter(p=>selected(p.id))){
+    cache(kind,form,156,form.id+'-small')
+    cache(kind,form,form.id==='ammonite'?1160:960,form.id)
+  }
+}

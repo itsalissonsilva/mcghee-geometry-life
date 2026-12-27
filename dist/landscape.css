@@ -1,13 +1,13 @@
 #landscape:not([hidden]) {
   --creek: #7ee6db;
-  width: min(90%, 1420px);
+  width: min(88.5%, 1480px);
   margin: auto;
-  min-height: calc(100svh - 80px);
-  padding: clamp(2rem, 5vh, 5rem) 0;
+  min-height: calc(100svh - var(--top) - 1px);
+  padding: clamp(1.5rem, 4vh, 4rem) 0;
   display: grid;
   align-content: center;
   align-items: center;
-  grid-template-columns: minmax(315px, 34%) minmax(0, 1fr);
+  grid-template-columns: minmax(332px, 36%) minmax(0, 1fr);
   column-gap: 3.5%;
   grid-template-areas:
     "copy graphic"
@@ -31,29 +31,11 @@
   align-self: end;
 }
 
-#landscape .relief-kicker {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  color: var(--accent);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-#landscape .relief-kicker::before {
-  content: "";
-  width: 2rem;
-  height: 1px;
-  background: currentColor;
-}
-
 #landscape h2 {
   color: var(--ink);
-  font: 400 clamp(3rem, 5.4vw, 5.7rem)/1.01 var(--serif);
-  letter-spacing: -0.045em;
-  margin: 1rem 0;
+  font: 400 clamp(3rem, min(5.4vw, 8.4vh), 5.7rem)/1.01 var(--serif);
+  letter-spacing: -0.04em;
+  margin: clamp(.8rem, 2vh, 1.3rem) 0;
 }
 
 #landscape h2 em {
@@ -66,8 +48,8 @@
   grid-area: controls;
   align-self: start;
   border-top: 1px solid var(--line);
-  padding-top: 1rem;
-  margin-top: 1.5rem;
+  padding-top: clamp(.55rem,1.6vh,1rem);
+  margin-top: clamp(1rem,2.5vh,1.5rem);
 }
 
 #landscape .relief-row {
@@ -76,37 +58,37 @@
   justify-content: space-between;
 }
 
-#landscape button {
+#landscape .relief-controls button {
   border: 1px solid var(--line);
   border-radius: 7px;
   background: transparent;
   color: var(--ink);
   cursor: pointer;
-  font: 500 0.95rem var(--sans);
+  font: 500 clamp(.875rem,1.15vw,1rem) var(--sans);
   min-height: 44px;
   display: inline-flex;
   justify-content: center;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.5rem 0.75rem;
+  padding: 0.45rem 0.5rem;
   transition: background 0.16s, color 0.16s, border-color 0.16s;
 }
 
-#landscape button:focus-visible, #landscape input:focus-visible, #landscape canvas:focus-visible {
+#landscape .relief-controls button:focus-visible, #landscape input:focus-visible, #landscape canvas:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
-#landscape button:hover:enabled {
+#landscape .relief-controls button:hover:enabled {
   border-color: var(--ink);
 }
 
-#landscape button:disabled {
+#landscape .relief-controls button:disabled {
   opacity: 0.46;
   cursor: default;
 }
 
-#landscape .relief-reset {
+#landscape .relief-controls .relief-reset {
   color: var(--muted);
   font-size: 0.9rem;
   border: none;
@@ -114,7 +96,7 @@
   min-height: 32px;
 }
 
-#landscape .relief-reset:hover {
+#landscape .relief-controls .relief-reset:hover {
   color: var(--ink);
 }
 
@@ -158,27 +140,36 @@
 
 #landscape .relief-readout, #landscape .relief-actions {
   display: grid;
-  gap: 0.75rem;
+  gap: clamp(.45rem, .8vw, .75rem);
 }
 
 #landscape .relief-readout {
-  grid-template-columns: 1fr 1fr;
-  margin: 1.45rem 0 0.9rem;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  margin: clamp(.85rem, 2vh, 1.4rem) 0 .85rem;
 }
 
-#landscape .relief-pop {
+#landscape .relief-controls .relief-pop {
   --tint: var(--accent);
   font-size: 0.875rem;
   color: var(--muted);
   font-weight: 400;
-  gap: 0.4rem;
+  gap: .35rem;
+  justify-content: space-around;
+  text-align: left;
+  padding: .45rem .65rem;
 }
 
-#landscape .relief-pop:nth-child(2) {
+#landscape .relief-pop canvas {
+  flex: 0 0 auto;
+  width: 2.65rem;
+  height: 2.65rem;
+}
+
+#landscape .relief-controls .relief-pop:nth-child(2) {
   --tint: var(--creek);
 }
 
-#landscape .relief-pop[aria-pressed=true] {
+#landscape .relief-controls .relief-pop[aria-pressed=true] {
   border-color: var(--tint);
   background: color-mix(in srgb, var(--tint) 6%, transparent);
   color: var(--ink);
@@ -187,6 +178,7 @@
 #landscape .relief-pop span:first-child {
   display: grid;
   place-items: center;
+  flex-shrink: 0;
   border-radius: 50%;
   width: 1.28rem;
   height: 1.28rem;
@@ -197,29 +189,29 @@
 }
 
 #landscape .relief-pop strong {
-  font: 500 0.95rem/1.4 ui-monospace, monospace;
+  display: block;
+  font: 500 1rem/1.4 ui-monospace, Consolas, monospace;
   color: var(--ink);
-  margin-left: auto;
 }
 
 #landscape .relief-actions {
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: minmax(0,1.12fr) minmax(0,.62fr) minmax(0,1fr);
 }
 
-#landscape .relief-run {
+#landscape .relief-controls .relief-run {
   background: var(--accent);
   border-color: var(--accent);
   color: #090e13;
   font-weight: 600;
 }
 
-#landscape .relief-run:hover:enabled {
+#landscape .relief-controls .relief-run:hover:enabled {
   background: #ffd3ad;
   border-color: #ffd3ad;
 }
 
 #landscape .relief-outcome {
-  margin-top: 1.15rem;
+  margin-top: clamp(.8rem,1.9vh,1.15rem);
   min-height: 4.65em;
 }
 
@@ -227,6 +219,8 @@
   grid-area: graphic;
   text-align: center;
   color: var(--muted);
+  width: 100%;
+  justify-self: center;
 }
 
 #landscape .relief-plot {
@@ -235,7 +229,7 @@
   position: relative;
 }
 
-#landscape canvas {
+#landscape .relief-plot canvas {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -248,14 +242,38 @@
 }
 
 #landscape figcaption {
-  font-size: 0.94rem;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
   color: var(--ink);
   line-height: 1.45;
-  margin: 0.75rem 0 0.4rem;
+  margin: 0 0 0.35rem;
 }
 
 #landscape .relief-figure p {
-  font-size: 0.83rem;
+  font-size: .94rem;
+}
+
+#landscape .relief-figure .relief-caveat {
+  font-size: .875rem;
+  margin-top: .2rem;
+}
+
+@media (min-width: 821px) {
+  #landscape .relief-figure {
+    max-width: max(558px, calc(116vh - 164px));
+  }
+}
+
+@media (min-width: 821px) and (max-height: 790px) {
+  #landscape:not([hidden]) {
+    padding: 1.2rem 0;
+  }
+  #landscape p {
+    line-height: 1.46;
+  }
+  #landscape .relief-outcome {
+    min-height: 4.38em;
+  }
 }
 
 @media (max-width: 820px) {
@@ -274,13 +292,22 @@
     display: inline;
   }
 
+  #landscape .relief-figure {
+    max-width: 100%;
+    margin: .35rem 0 0;
+  }
+
   #landscape .relief-outcome {
     min-height: 0;
   }
 }
 
 @media (max-width: 380px) {
-  #landscape .relief-pop {
+  #landscape .relief-controls .relief-pop, #landscape .relief-actions button {
     padding: 0.35rem;
+  }
+  #landscape .relief-pop canvas {
+    width: 2.15rem;
+    height: 2.15rem;
   }
 }

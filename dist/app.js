@@ -4,7 +4,8 @@ const all = selector => Array.from(document.querySelectorAll(selector))
 const clamp = (n,lo,hi) => Math.max(lo,Math.min(hi,n))
 const tau = Math.PI*2
 const viewer=$('#viewer'), stage=$('.stage'), canvas=$('#shell'), cached=$('#cached')
-const inputs=all('.control input')
+let inputs=[],family,group,section
+const memory={}, maps={}, names={shell:'explorer',plant:'plants',bryo:'bryozoans'}
 let params, view, source = forms[0], preset, spun, mesh=false, zoom=1
 let frame=0, timeout=0, worker=null, version=0
 
@@ -89,7 +90,7 @@ function refine() {
   function local() {
     if(current!==version)return
     canvas.width=canvas.height=Math.min(650,size)
-    Shell.render(canvas,params,view,'detail',mesh)
+    Bio.render(canvas,family,params,view,'detail',mesh)
   }
   if(typeof OffscreenCanvas==='undefined' || location.protocol==='file:') return local()
   try {
@@ -104,7 +105,7 @@ function refine() {
       data.close()
     }
     worker.onerror=local
-    worker.postMessage({size,params,view,mesh})
+    worker.postMessage({size,family,params,view,mesh})
   }catch{local()}
 }
 function draw() {
@@ -112,8 +113,8 @@ function draw() {
   cancelRender()
   frame=requestAnimationFrame(()=>{
     frame=0
-    canvas.width=canvas.height=310
-    Shell.render(canvas,params,view,'fast',mesh)
+    canvas.width=canvas.height=family==='shell'?310:430
+    Bio.render(canvas,family,params,view,'fast',mesh)
     cached.hidden=true
     canvas.hidden=false
     timeout=setTimeout(refine,180)
@@ -140,43 +141,82 @@ function showCached() {
 function sync(){
   for (const input of inputs) {
     const value=params[input.id]
+    const display=Bio.format(input.id,value)
     input.value=value
-    input.closest('.control').querySelector('output').textContent=value.toFixed(2)
+    input.setAttribute('aria-valuetext',display)
+    input.closest('.control').querySelector('output').textContent=display
     input.style.setProperty('--pos',((value-input.min)/(input.max-input.min))*100+'%')
   }
-  all('.presets button').forEach((b,i)=>b.setAttribute('aria-pressed',preset===forms[i]))
-  $('#specimen').textContent=(preset?.name||'Custom shell')+', '+(params.t?'helical':'flat')+' coil'
+  all('.presets button').forEach((b,i)=>b.setAttribute('aria-pressed',preset===group.presets[i]))
+  let description=group.intro
+  if(family==='plant'){
+    const p=Growth.model(family,params)
+    description='This leafless plant carries <strong>'+p.tips+' spore capsules</strong> at a mean height of <strong>'+p.mean.toFixed(2)+' stem lengths</strong>. Widen the forks to see how the tips spread.'
+  } else if(family==='bryo'){
+    const colony=Growth.model(family,params)
+    description='Tiny filter feeders live along a spiral with <strong>'+colony.tips+' branch tips</strong>. Each turn rises <strong>'+colony.rise.toFixed(2)+' units</strong>, leaving gaps for water to pass through.'
+  }
+  $('.intro p').innerHTML=description
+  $('#specimen').textContent=(preset?.name||'Custom '+group.singular)+'. '+(family==='shell'?(params.t?'Helical':'Flat')+' coil':$('.intro p').textContent)
+}
+function paintExplorer(){
+  sync()
+  magnify(zoom)
+  $('#mesh').setAttribute('aria-pressed',mesh)
+  if(preset&&!mesh&&!spun)showCached()
+  else draw()
 }
 function showForm(f){
   params={...f}
-  preset=forms.find(p=>p.id===f.id)
-  source=preset||forms[0]
+  preset=group.presets.find(p=>p.id===f.id)
+  source=preset||group.presets[0]
   spun=false
   mesh=false
-  $('#mesh').setAttribute('aria-pressed','false')
-  view=Shell.viewFor(params.t)
-  magnify(1)
-  sync()
-  if(preset)showCached()
-  else draw()
+  view=Bio.view(family,params)
+  zoom=1
+  paintExplorer()
 }
-for(const f of forms) {
-  const button=document.createElement('button')
-  button.innerHTML='<img src="models/'+f.id+'-small.png" alt="">'+f.name
-  button.onclick=()=>showForm(f)
-  $('.presets').append(button)
+function controls(){
+  const ranges=$('.ranges')
+  ranges.replaceChildren()
+  for(const [key,symbol,label,lo,hi,step,tip] of group.controls){
+    const control=document.createElement('div')
+    control.className='control'
+    control.innerHTML=`
+      <label for="${key}"><i>${symbol}</i> ${label}</label>
+      <button class="help" aria-label="About ${label.toLowerCase()}" aria-expanded="false" aria-controls="${key}-tip"><svg><use href="#info"/></svg></button>
+      <output for="${key}"></output>
+      <input id="${key}" type="range" min="${lo}" max="${hi}" step="${step}" aria-describedby="${key}-tip">
+      <div id="${key}-tip" class="tooltip" role="tooltip" hidden>${tip}</div>`
+    ranges.append(control)
+  }
+  inputs=all('.control input')
+  inputs.forEach(input=>input.addEventListener('input',()=>{
+    params[input.id]=input.valueAsNumber
+    if(!spun && input.id==='t')view=Bio.view(family,params)
+    preset=null
+    maps[family]=null
+    sync()
+    draw()
+  }))
+  $('#main-title').innerHTML=group.title
+  $('.gallery h2').textContent=group.gallery
+  stage.setAttribute('aria-label','3D '+group.singular+'. Drag or use arrow keys to rotate. Use plus and minus to zoom.')
+  $('.presets').replaceChildren()
+  for(const f of group.presets) {
+    const button=document.createElement('button')
+    button.innerHTML='<img src="models/'+f.id+'-small.png" alt="">'+f.name
+    button.onclick=()=>{maps[family]=null;showForm(f)}
+    $('.presets').append(button)
+  }
 }
-inputs.forEach(input=>input.addEventListener('input',()=>{
-  params[input.id]=input.valueAsNumber
-  if(!spun && input.id==='t')view=Shell.viewFor(params.t)
-  preset=null
-  sync()
-  draw()
-}))
-$('#reset').onclick=()=>showForm(source)
+$('#reset').onclick=()=>{maps[family]=null;showForm(source)}
 $('#shuffle').onclick=()=>{
+  maps[family]=null
   const rand=(a,b)=>+(a+Math.random()*(b-a)).toFixed(2)
-  showForm({w:rand(1.27,3.9),d:rand(.08,.72),t:Math.random()<.32?0:rand(.35,3.7)})
+  if(family==='shell')showForm({w:rand(1.27,3.9),d:rand(.08,.72),t:Math.random()<.32?0:rand(.35,3.7)})
+  else if(family==='plant')showForm({angle:Math.round(rand(9,60)),twist:Math.round(rand(0,90)),prob:rand(.39,1)})
+  else showForm({lean:Math.round(rand(12,90)),pitch:rand(.06,.38),spacing:Math.round(rand(12,42))})
 }
 function magnify(next) {
   zoom=clamp(next,.65,2.3)
@@ -212,7 +252,7 @@ stage.addEventListener('wheel',e=>{
 function rotate(dx,dy) {
   spun=true
   view.yaw+=dx
-  view.pitch-=dy
+  view.pitch+=dy*(family==='shell'?-1:1)
   draw()
 }
 const pointers=new Map()
@@ -238,7 +278,7 @@ stage.onpointermove=e=>{
 stage.onlostpointercapture=e=>pointers.delete(e.pointerId)
 stage.ondblclick=()=>{
   spun=false
-  view=Shell.viewFor(params.t)
+  view=Bio.view(family,params)
   magnify(1)
   if(preset && !mesh)showCached()
   else draw()
@@ -280,17 +320,50 @@ document.addEventListener('keydown',e=>{
   }
 })
 
-// The map keeps T at zero. Its boundary compares successive radii in
-// the smooth model. It does not infer viability from the product W D.
+// Two-dimensional slices through the growth rules. Grid coordinates stay
+// continuous for pointer input, then snap to the explorer's control steps.
 const field=$('#field'),g=field.getContext('2d')
-const examples=all('.examples button')
-const X=d=>(d-.02)/.78, Y=w=>(4.5-w)/3.35
-let pick={w:2.05,d:.38}, mapBase, plotWidth, plotHeight
-const atlas=new Image()
-atlas.onload=()=>makeMap()
-atlas.src='models/atlas.png'
+let pick, mapBase, plotWidth, plotHeight, atlas, mapFrame=0
+const art={}
+function fraction(i,value) {
+  const [,,,lo,hi]=group.dimensions[i]
+  return (value-lo)/(hi-lo)
+}
+const X=x=>fraction(0,x), Y=y=>1-fraction(1,y)
+function mapSetup(){
+  const [x,y]=group.xy
+  pick=maps[family]||{...group.fixed,[x]:params[x],[y]:params[y]}
+  $('#map-title').innerHTML=group.mapTitle
+  $('#map-title+p').textContent=group.mapText
+  const key=$('.map-key')
+  key.children[0].hidden=family!=='shell'
+  key.children[1].textContent=group.key
+  field.setAttribute('aria-label',group.label+' form map. Use arrow keys to change '+group.axis.join(' and ')+'. Hold Shift for larger steps.')
+  for(const [i,el] of [$('.xtitle'),$('.ytitle')].entries()){
+    const [,symbol,label]=group.dimensions[i]
+    el.innerHTML=label+' <i>'+symbol+'</i>'
+  }
+  $('.examples').replaceChildren()
+  for(const [name,a,b] of group.examples){
+    const btn=document.createElement('button')
+    btn.textContent=name
+    btn.onclick=()=>changePoint(a,b)
+    btn.onkeydown=field.onkeydown
+    $('.examples').append(btn)
+  }
+  if(!art[family]){
+    const file=art[family]=new Image()
+    file.onload=()=>{if(atlas===file)makeMap()}
+    file.src='models/'+(family==='shell'?'':family+'-')+'atlas.png'
+  }
+  atlas=art[family]
+  makeMap()
+}
+function dotExamples(){
+  return group.examples.slice(0,family==='shell'?3:group.examples.length)
+}
 function makeMap(){
-  if($('#map').hidden)return
+  if($('#map').hidden||!pick)return
   const width=plotWidth=field.clientWidth,height=plotHeight=field.clientHeight
   const ratio=Math.min(2,devicePixelRatio)
   field.width=Math.round(width*ratio)
@@ -299,12 +372,13 @@ function makeMap(){
   g.scale(ratio,ratio)
   g.fillStyle='#111b22'
   g.fillRect(0,0,width,height)
-  const xs=[.1,.3,.5,.7],ys=[1.5,2.5,3.5,4.5]
+  const [xs,ys]=group.ticks
   $('#axes').replaceChildren()
   function label(axis,val,pos) {
     const tag=document.createElement('span')
     tag.className=axis
-    tag.textContent=val
+    const id=group.xy[axis==='x'?0:1]
+    tag.textContent=family==='shell'?val:Bio.format(id,val)
     tag.style[axis==='x'?'left':'top']=pos*100+'%'
     $('#axes').append(tag)
   }
@@ -325,32 +399,34 @@ function makeMap(){
     const cell=atlas.naturalWidth/6
     const dim=Math.min(width/6,height/4)*.81
     g.save()
-    g.filter='saturate(.52)'
-    g.globalAlpha=.85
+    g.filter=family==='shell'?'saturate(.52)':'none'
+    g.globalAlpha=family==='shell' ? .85 : .94
     for(let row=0;row<4;row++)for(let col=0;col<6;col++){
       const x=(col+.5)*width/6, y=(row+.5)*height/4
       g.drawImage(atlas,cell*col,cell*row,cell,cell,x-dim/2,y-dim/2,dim,dim)
     }
     g.restore()
   }
-  g.beginPath()
-  for(let i=0;i<=180;i++) {
-    const d=1/4.5+(.8-1/4.5)*i/180
-    g.lineTo(cx(d),cy(1/d))
+  if(family==='shell'){
+    g.beginPath()
+    for(let i=0;i<=180;i++) {
+      const d=1/4.5+(.8-1/4.5)*i/180
+      g.lineTo(cx(d),cy(1/d))
+    }
+    g.setLineDash([6,5])
+    g.strokeStyle='#f3ba80'
+    g.lineWidth=1.7
+    g.stroke()
+    g.setLineDash([])
+    g.lineTo(width,height);g.lineTo(0,height);g.lineTo(0,0)
+    g.fillStyle='#db985412'
+    g.fill()
   }
-  g.setLineDash([6,5])
-  g.strokeStyle='#f3ba80'
-  g.lineWidth=1.7
-  g.stroke()
-  g.setLineDash([])
-  g.lineTo(width,height);g.lineTo(0,height);g.lineTo(0,0)
-  g.fillStyle='#db985412'
-  g.fill()
   g.strokeStyle='#ffffff25'
   g.strokeRect(0,0,width,height)
-  for(const b of examples.slice(0,3)) {
+  for(const [,a,b] of dotExamples()) {
     g.beginPath()
-    g.arc(cx(+b.dataset.d),Math.max(5,cy(+b.dataset.w)),5,0,tau)
+    g.arc(clamp(cx(a),5,width-5),clamp(cy(b),5,height-5),5,0,tau)
     g.fillStyle='#7ee6db'
     g.fill()
     g.strokeStyle='#152530'
@@ -362,11 +438,9 @@ function makeMap(){
   mapBase.getContext('2d').drawImage(field,0,0)
   displayPoint()
 }
-let mapFrame=0
 function displayPoint(){
-  const {w,d}=pick
-  const mult=Math.round(w*d*10000)/10000
-  const cx=clamp(X(d)*plotWidth,5,plotWidth-5),cy=clamp(Y(w)*plotHeight,5,plotHeight-5)
+  const [x,y]=group.xy,a=pick[x],b=pick[y]
+  const cx=clamp(X(a)*plotWidth,5,plotWidth-5),cy=clamp(Y(b)*plotHeight,5,plotHeight-5)
   g.drawImage(mapBase,0,0,plotWidth,plotHeight)
   g.strokeStyle='#fff3df91'
   g.lineWidth=1
@@ -384,77 +458,118 @@ function displayPoint(){
   g.arc(cx,cy,11,0,tau)
   g.strokeStyle='#fff0de'
   g.stroke()
-  $('#equation').textContent=w.toFixed(2)+' × '+d.toFixed(2)+' = '+mult
-  $('#contact').textContent=mult>1?'Turns separate':mult<1?'Turns overlap':'Turns touch'
-  $('#reason').textContent=mult>1?
-    'The inner edge lies beyond the previous turn. Lower W or D until their product reaches 1 to close the gap.':
-    mult<1?'The newest turn covers part of the previous one. Raise W or D until their product reaches 1 and the two edges just meet.':
-    'The inner edge meets the outer edge of the previous turn. Every point on the dashed line satisfies W × D = 1.'
-  let note='The dots mark approximate fossil and living examples. The dashed line describes contact in the smooth model.'
-  for(const b of examples){
-    const active=+b.dataset.w===w && +b.dataset.d===d
-    b.setAttribute('aria-pressed',active)
-    if(active)note={
-      'Nautilus':'In the living Nautilus, the last turn wraps around much of the earlier shell, leaving little of the inner spiral visible.',
-      'Crioceras':'Crioceras and Aphetoceras belonged to different lineages. Both evolved a similar loose spiral with gaps between the turns.',
-      'Spiroceras':'The widely separated turns of Spiroceras resemble those of Goldringia, a nautiloid that lived much earlier.',
-      'Just touching':'Hold D at 0.50 and use the up or down key to change W by one step. Watch a gap open or the turns begin to overlap.',
-      'High drag':'McGhee reports a swimming efficiency score of 8 for this hypothetical shell. The lowest score among the actively swimming ammonoids in the study was 40.'
-    }[b.textContent]
+  if(family==='shell'){
+    const {w,d}=pick
+    const mult=Math.round(w*d*10000)/10000
+    $('#equation').textContent=w.toFixed(2)+' × '+d.toFixed(2)+' = '+mult
+    $('#contact').textContent=mult>1?'Turns separate':mult<1?'Turns overlap':'Turns touch'
+    $('#reason').textContent=mult>1?
+      'The inner edge lies beyond the previous turn. Lower W or D until their product reaches 1 to close the gap.':
+      mult<1?'The newest turn covers part of the previous one. Raise W or D until their product reaches 1 and the two edges just meet.':
+      'The inner edge meets the outer edge of the previous turn. Every point on the dashed line satisfies W × D = 1.'
+  } else {
+    const data=Growth.model(family,pick)
+    const display=group.dimensions.map(([k,s])=>s+' '+Bio.format(k,pick[k]))
+    $('#equation').textContent=display.join('  ·  ')
+    if(family==='plant'){
+      $('#contact').textContent=data.tips+' spore capsules'
+      $('#reason').textContent='The average tip sits '+data.mean.toFixed(2)+' main stem lengths above the base. Change the angle while holding P steady to compare heights at the same tip count.'
+    } else {
+      $('#contact').textContent=data.tips+' branch tips'
+      $('#reason').textContent='The helix rises '+data.rise.toFixed(2)+' units per turn. Each full branch extends '+(12.5*Math.sin(pick.lean*Math.PI/180)).toFixed(2)+' units outward from the core.'
+    }
   }
+  let note=group.help
+  all('.examples button').forEach((btn,i)=>{
+    const [,u,v,copy]=group.examples[i]
+    const active=a===u && b===v
+    btn.setAttribute('aria-pressed',active)
+    if(active)note=copy
+  })
   $('.example-text').textContent=note
   cancelAnimationFrame(mapFrame)
-  mapFrame=requestAnimationFrame(()=>Shell.render($('#map-example'),{w,d,t:0,rib:0},Shell.viewFor(0),'thumb'))
+  mapFrame=requestAnimationFrame(()=>Bio.thumbnail($('#map-example'),family,pick))
 }
-function changePoint(w,d){
-  pick={w:+clamp(w,1.15,4.5).toFixed(2),d:+clamp(d,.02,.8).toFixed(2)}
+function changePoint(a,b){
+  const [x,y]=group.xy
+  const val=(i,n)=>Bio.fromUnit(group.dimensions[i],fraction(i,n))
+  pick=maps[family]={...group.fixed,[x]:val(0,a),[y]:val(1,b)}
   displayPoint()
 }
 function place(e) {
   const r=field.getBoundingClientRect()
   const mx=e.clientX-r.left, my=e.clientY-r.top
   if(e.type==='pointerdown') {
-    const near=examples.slice(0,3).find(({dataset:{w,d}})=>
-      Math.hypot(mx-X(d)*r.width,my-Math.max(5,Y(w)*r.height))<13)
-    if(near) return changePoint(+near.dataset.w,+near.dataset.d)
+    const near=dotExamples().find(([,a,b])=>
+      Math.hypot(mx-clamp(X(a)*r.width,5,r.width-5),my-clamp(Y(b)*r.height,5,r.height-5))<13)
+    if(near)return changePoint(near[1],near[2])
   }
-  changePoint(4.5-my/r.height*3.35,.02+mx/r.width*.78)
+  const p=Bio.at(family,mx/r.width,1-my/r.height)
+  changePoint(p[group.xy[0]],p[group.xy[1]])
 }
 field.onpointerdown=e=>{field.setPointerCapture(e.pointerId);place(e)}
 field.onpointermove=e=>{if(field.hasPointerCapture(e.pointerId))place(e)}
 field.onkeydown=e=>{
-  const key={ArrowUp:[1,0],ArrowDown:[-1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key]
+  const key={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]
   if(!key)return
   e.preventDefault()
-  const s=e.shiftKey ? .1 : .01
-  changePoint(pick.w+key[0]*s,pick.d+key[1]*s)
-}
-for(const b of examples) {
-  b.onclick=()=>changePoint(+b.dataset.w,+b.dataset.d)
-  b.onkeydown=field.onkeydown
+  const s=e.shiftKey ? 10 : 1
+  changePoint(...group.dimensions.map(([k,,,,,step],i)=>pick[k]+key[i]*s*step))
 }
 new ResizeObserver(makeMap).observe(field)
-$('#load-form').onclick=()=>{
-  const equivalent=forms.find(f=>f.w===pick.w && f.d===pick.d && f.t===0)
-  showForm(equivalent||{...pick,t:0,rib:0})
-  location.hash='explorer'
+$('#load-form').onclick=()=>window.inspectForm(family,pick)
+
+function href(page,kind){
+  return '#'+(page==='explorer'?names[kind]:page+(kind==='shell'?'':'/'+names[kind]))
+}
+function chooseFamily(kind){
+  if(family===kind)return
+  if(family)memory[family]={params,source,preset,spun,zoom,mesh,view}
+  cancelRender()
+  family=kind
+  group=Bio.groups[kind]
+  document.body.dataset.family=kind
+  controls()
+  if(memory[kind]){
+    ;({params,source,preset,spun,zoom,mesh,view}=memory[kind])
+    paintExplorer()
+  }else showForm(group.presets[0])
+}
+window.inspectForm=(kind,p)=>{
+  chooseFamily(kind)
+  const equivalent=group.presets.find(f=>group.controls.every(([k])=>p[k]===f[k]))
+  showForm(equivalent||p)
+  maps[kind]=null
+  location.hash=href('explorer',kind)
 }
 function route(){
-  const id=['map','landscape'].includes(location.hash.slice(1))?location.hash.slice(1):'explorer'
+  const [first,second]=location.hash.slice(1).split('/')
+  section=['map','landscape'].includes(first)?first:'explorer'
+  const slug=section==='explorer'?first:second
+  const which=Object.keys(names).find(k=>names[k]===slug)||'shell'
   if(reader.open)reader.close()
   if(viewer.classList.contains('expanded'))expand(false)
-  for(const el of all('main>section'))el.hidden=el.id!==id
-  for(const a of all('nav a')){
-    if(a.hash==='#'+id)a.setAttribute('aria-current','page')
+  hideTips()
+  cancelAnimationFrame(mapFrame)
+  for(const el of all('main>section'))el.hidden=el.id!==section
+  chooseFamily(which)
+  all('nav a').forEach((a,i)=>{
+    const key=['explorer','map','landscape'][i]
+    a.href=href(key,family)
+    if(key===section)a.setAttribute('aria-current','page')
     else a.removeAttribute('aria-current')
+  })
+  if(section==='map')mapSetup()
+  if(section==='landscape')window.initLandscape(family)
+  const slot=$('#'+section+' .family-slot')
+  if(slot){
+    slot.setAttribute('role','group')
+    slot.setAttribute('aria-label','Organism')
+    slot.innerHTML=Object.entries(Bio.groups).map(([kind,config])=>
+      '<a href="'+href(section,kind)+'" '+(family===kind?'aria-current="true"':'')+'><svg aria-hidden="true"><use href="#s-'+kind+'"/></svg>'+config.label+'</a>'
+    ).join('')
   }
-  if(id==='map'){
-    pick={w:params.w,d:params.d}
-    makeMap()
-  }
-  if(id==='landscape')window.initLandscape()
   window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',route)
-showForm(forms[0])
 route()

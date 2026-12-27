@@ -1,12 +1,36 @@
 (() => {
 'use strict'
 
+// Coordinates are normalized to each form map. These peaks illustrate
+// selection, with no empirical fitness estimates assigned to a species.
+const models = {
+  shell: {
+    intro:'A loose coil can make swimming costly. Change the habitat to see which shell shapes selection favors in this model.',
+    shape:'shell shape',
+    peaks:[[.25,.51],[.74,.59]],
+    secondStart:.65
+  },
+  plant: {
+    intro:'Spreading branches can intercept more light, while taller stems release spores higher. The peaks show which forms the habitat favors.',
+    shape:'branching pattern',
+    peaks:[[.23,.45],[.70,.62]],
+    secondStart:.70
+  },
+  bryo: {
+    intro:'Sparse colonies let food slip through, while crowded branches slow the current. The peaks show which forms the habitat favors.',
+    shape:'colony form',
+    peaks:[[.32,.47],[.77,.55]],
+    secondStart:.72
+  }
+}
+
 // Two Gaussian peaks trade height as the habitat changes. The lower
-// ridges shift the drainage divide. All coordinates are dimensionless.
-function createTerrain(h) {
+// ridges shift the drainage divide.
+function createTerrain(h, family) {
+  const [a,b] = models[family].peaks
   const fields = [
-    [0.25,0.51,0.16,0.19, 0.8-0.46*h,-0.13],
-    [0.74,0.59,0.137,0.19,0.34+0.46*h, 0.18],
+    [...a,0.16,0.19, 0.8-0.46*h,-0.13],
+    [...b,0.137,0.19,0.34+0.46*h, 0.18],
     [0.51,0.52,0.29,0.25,0.16, 0.15],
     [0.33,0.14,0.22,0.16,0.05, -0.22],
     [0.81,0.83,0.18,0.14,0.045, 0.12]
@@ -34,7 +58,7 @@ function climb(u,v,terrain) {
   for(let i=0;i<180;i++) {
     const p=path[path.length-1]
     const k=0.012/Math.max(0.35,Math.hypot(p.du,p.dv))
-    const a=u+k*p.du, b=v+k*p.dv
+    const a=clamp(u+k*p.du), b=clamp(v+k*p.dv)
     if(Math.hypot(a-u,b-v)<0.0002) break
     u=a
     v=b
@@ -115,16 +139,17 @@ function paint(image, zmap, density, terrain) {
 const project=(u,v,z=0)=>[ox+xu*u+xv*v, oy+yu*u+yv*v-yz*z]
 const ratio=.742
 const colors=['#ffcb98','#7ee6db']
-const initial=()=>[[.13,.13],[.65,.135]]
+const initial=family=>[[.13,.13],[models[family].secondStart,.135]]
 
-window.initLandscape = function initLandscape(){
+let switchModel
+window.initLandscape = function initLandscape(family='shell'){
+  if (switchModel) return switchModel(family)
   const root=document.getElementById('landscape')
-  if (root.querySelector('.relief-plot')) return
   root.innerHTML=`
     <div class="relief-copy">
-      <p class="relief-kicker">Natural selection</p>
+      <div class="family-slot"></div>
       <h2>Adaptive <em>landscapes</em></h2>
-      <p>Each point describes a shell shape. Its height represents the relative fitness of that shape in a given habitat.</p>
+      <p class="relief-intro"></p>
     </div>
     <div class="relief-controls">
       <div class="relief-row">
@@ -139,39 +164,48 @@ window.initLandscape = function initLandscape(){
       <div class="relief-row relief-endpoints"><span>Habitat A</span><span>Habitat B</span></div>
       <div class="relief-readout" role="group" aria-label="Choose a population to move">
         <button type="button" class="relief-pop" aria-pressed="true">
-          <span>1</span><span>Fitness</span><strong>0.00</strong>
+          <span>1</span><canvas width="82" height="82" aria-hidden="true"></canvas>
+          <span>Fitness<strong>0.00</strong></span>
         </button>
         <button type="button" class="relief-pop" aria-pressed="false">
-          <span>2</span><span>Fitness</span><strong>0.00</strong>
+          <span>2</span><canvas width="82" height="82" aria-hidden="true"></canvas>
+          <span>Fitness<strong>0.00</strong></span>
         </button>
       </div>
       <div class="relief-actions">
         <button type="button" class="relief-run">Run selection</button>
         <button type="button" class="relief-step">Step</button>
+        <button type="button" class="relief-inspect">Inspect form</button>
       </div>
-      <p class="relief-outcome" role="status">Each step moves both populations uphill. Change the environment to see how the same two starting points can lead to different outcomes.</p>
+      <p class="relief-outcome" role="status">Each step moves both populations toward higher fitness. Change the environment and run again to compare their paths.</p>
     </div>
     <figure class="relief-figure">
       <div class="relief-plot">
         <canvas aria-hidden="true"></canvas>
         <canvas tabindex="0" role="application" aria-label="Two fitness peaks. Use the arrow keys to move the selected population." aria-describedby="relief-help"></canvas>
       </div>
-      <figcaption id="relief-help">Choose a population, then click the surface to set its starting point.</figcaption>
-      <p>Illustrative model with hypothetical fitness values</p>
+      <figcaption class="relief-traits"></figcaption>
+      <p id="relief-help">Choose a population, then click the surface to set its starting point.</p>
+      <p class="relief-caveat">The fitness values in this model are hypothetical.</p>
     </figure>
   `
   const element=selector=>root.querySelector(selector)
-  const [surface,overlay]=root.querySelectorAll('canvas')
+  const [surface,overlay]=root.querySelectorAll('.relief-plot canvas')
   const [base,ctx]=[surface,overlay].map(c=>c.getContext('2d'))
   const slider=element('#habitat')
   const pop=[...root.querySelectorAll('.relief-pop')]
+  const thumbnails=pop.map(p=>p.querySelector('canvas'))
+  const summary=element('.relief-traits')
+  const inspect=element('.relief-inspect')
   const run=element('.relief-run')
   const step=element('.relief-step')
   const message=element('.relief-outcome')
   const hint=message.textContent
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
 
-  let starts=initial(), active=0, terrain, paths, end, frame=0
+  const snapshots=new Map()
+  let starts, active, terrain, paths, end, frame
+  let axesLabels, selectedParams, shown=[], paintedAt=0
   let zmap, drawJob, refineJob, playJob, playing=false
   let width, size
 
@@ -212,7 +246,7 @@ window.initLandscape = function initLandscape(){
     }
     const compact=size<500
     const labelSize=compact?12:14
-    const family=getComputedStyle(root).fontFamily
+    const typeface=getComputedStyle(root).fontFamily
     ctx.save()
     ctx.lineWidth=1
     ctx.strokeStyle='#82aaaf88'
@@ -220,8 +254,8 @@ window.initLandscape = function initLandscape(){
     ctx.fillStyle='#bbc9ca'
     const origin=at(0,0,0), corner=at(1,0,0)
     const axes=[
-      [origin,corner,'Whorl expansion W'],
-      [corner,at(1,1,0),'Axis distance D'],
+      [origin,corner,axesLabels[0]],
+      [corner,at(1,1,0),axesLabels[1]],
       [origin,at(0,0,1),'Relative fitness']
     ]
     axes.forEach(([a,b,label],idx)=>{
@@ -236,8 +270,8 @@ window.initLandscape = function initLandscape(){
         const t=i*length/n
         line([t,0],[t,side*(i%(n/2)?3:6)])
       }
-      ctx.font=labelSize+'px '+family
-      ctx.fillText(label,length/2,side*(compact?14:21)+4)
+      ctx.font=labelSize+'px '+typeface
+      ctx.fillText(label,length/2,side*(compact?14:21)+4,length+16)
       ctx.restore()
     })
     ctx.restore()
@@ -270,13 +304,14 @@ window.initLandscape = function initLandscape(){
       const color=colors[i]
       if(close){
         const side=(heads[0][0]<=heads[1][0]?1:-1)*(i===0?-1:1)
-        const newX=x+side*1.45*r
+        const newX=clamp(x+side*1.45*r,r+5,size-r-5)
+        const newY=y+(y<r*3.6?2:-2)*r
         ctx.strokeStyle='#0d191f'
         ctx.lineWidth=2
-        line([x,y],[newX,y-2*r])
+        line([x,y],[newX,newY])
         dot(x,y,3,color,'#0d191f',1)
         x=newX
-        y-=2*r
+        y=newY
       }
       ctx.shadowColor='#040b11'
       ctx.shadowBlur=8
@@ -291,7 +326,7 @@ window.initLandscape = function initLandscape(){
       }
       ctx.textAlign='center'
       ctx.textBaseline='middle'
-      ctx.font='600 '+labelSize+'px '+family
+      ctx.font='600 '+labelSize+'px '+typeface
       ctx.fillStyle='#0a1015'
       ctx.fillText(String(i+1),x,y+.5)
       ctx.restore()
@@ -301,27 +336,45 @@ window.initLandscape = function initLandscape(){
   function update(){
     const done=frame===end
     const points=paths.map(p=>p[Math.min(frame,p.length-1)])
+    // Rendering a dense colony can take longer than advancing one step.
+    // Always refresh both models on pause and on arrival at a peak.
+    const now=performance.now()
+    const paintThumbs=!playing || done || now-paintedAt>=145
     points.forEach((p,i)=>{
-      pop[i].querySelector('strong').textContent=p.z.toFixed(2)
+      const params=Bio.at(family,p.u,p.v)
+      const traits=Bio.describe(family,params)
+      const score=p.z.toFixed(2)
+      pop[i].querySelector('strong').textContent=score
       pop[i].setAttribute('aria-pressed',String(active===i))
+      pop[i].setAttribute('aria-label',`Population ${i+1}. Fitness ${score}. ${traits}`)
+      pop[i].title=traits
+      if(paintThumbs && shown[i]!==traits){
+        Bio.thumbnail(thumbnails[i],family,params)
+        shown[i]=traits
+      }
+      if(active===i){
+        selectedParams=params
+        summary.textContent=traits
+        summary.style.color=colors[i]
+        inspect.title='Inspect population '+(i+1)+' in the explorer'
+        overlay.setAttribute('aria-label',`Selected population ${i+1}. ${traits}. Use the arrow keys to move the selected population.`)
+      }
     })
-    const selected=points[active]
-    const w=(1.5+3*selected.u).toFixed(2)
-    const d=(.1+.6*selected.v).toFixed(2)
-    overlay.setAttribute('aria-label',`Selected population ${active+1}. Whorl expansion ${w}. Axis distance ${d}. Use the arrow keys to move the selected population.`)
+    if(paintThumbs)paintedAt=now
     if(done){
       const [a,b]=points
       if(Math.hypot(a.u-b.u,a.v-b.v)<.03){
         message.textContent=Math.hypot(starts[0][0]-starts[1][0], starts[0][1]-starts[1][1])<.015
           ? 'Both populations started on the same spot and reached the same peak. Move one starting point to compare different paths.'
-          : 'Both populations reached the same peak from different starting points. They converged on a similar shell shape.'
+          : `Both populations reached the same peak from different starting points. They converged on a similar ${models[family].shape}.`
       }else{
         message.textContent=Math.abs(a.z-b.z)<.02
-          ? 'The populations reached separate peaks with similar fitness. Each peak represents a different shell shape.'
+          ? `The populations reached separate peaks with similar fitness. Each peak represents a different ${models[family].shape}.`
           : 'The populations reached different peaks. To reach the higher one, the population on the lower peak would first have to move downhill.'
       }
     }else if(message.textContent!==hint) message.textContent=hint
     run.textContent=playing?'Pause':done?'Replay':frame?'Resume':'Run selection'
+    run.disabled=!end
     step.disabled=playing||done
     redraw()
   }
@@ -331,16 +384,18 @@ window.initLandscape = function initLandscape(){
     cancelAnimationFrame(playJob)
   }
 
-  function restart(){
+  function restart(position=0){
     pause()
-    frame=0
     paths=starts.map(([x,y])=>climb(x,y,terrain))
     end=Math.max(...paths.map(p=>p.length-1))
+    frame=Math.min(position,end)
     update()
   }
 
   function resize(){
     if(!overlay.clientWidth) return
+    clearTimeout(refineJob)
+    cancelAnimationFrame(drawJob)
     size=overlay.clientWidth
     width=overlay.width=Math.ceil(size*Math.max(1,devicePixelRatio))
     overlay.height=Math.ceil(width*ratio)
@@ -348,18 +403,19 @@ window.initLandscape = function initLandscape(){
     redraw()
   }
 
-  function habitat(quick){
-    terrain=createTerrain(Number(slider.value)/100)
+  function habitat(quick,position=0){
+    terrain=createTerrain(Number(slider.value)/100,family)
     slider.setAttribute('aria-valuetext',`${100-slider.value}% Habitat A, ${slider.value}% Habitat B`)
-    restart()
+    restart(position)
     clearTimeout(refineJob)
     cancelAnimationFrame(drawJob)
+    if(!size) return
     drawJob=requestAnimationFrame(()=>drawSurface(quick))
     if(quick) refineJob=setTimeout(()=>drawSurface(),130)
   }
   slider.addEventListener('input',()=>habitat(true))
   element('.relief-reset').addEventListener('click',()=>{
-    starts=initial()
+    starts=initial(family)
     active=0
     slider.value='30'
     habitat(false)
@@ -399,6 +455,11 @@ window.initLandscape = function initLandscape(){
     frame=Math.min(frame+1,end)
     update()
   })
+  inspect.addEventListener('click',()=>{
+    pause()
+    update()
+    window.inspectForm(family,selectedParams)
+  })
   pop.forEach((p,i)=>p.addEventListener('click',()=>{
     active=i
     update()
@@ -422,9 +483,21 @@ window.initLandscape = function initLandscape(){
     starts[active]=starts[active].map((v,i)=>clamp(v+offset[i]))
     restart()
   })
-  terrain=createTerrain(.30)
-  slider.setAttribute('aria-valuetext','70% Habitat A, 30% Habitat B')
-  restart()
+  // Reuse the plot and its observer. Each family keeps its own experiment
+  // so inspecting a form does not discard the paths that produced it.
+  switchModel=next=>{
+    if(starts)snapshots.set(family,{starts,active,frame,habitat:slider.value})
+    family=next
+    const saved=snapshots.get(family)
+    starts=saved?.starts || initial(family)
+    active=saved?.active ?? 0
+    slider.value=saved?.habitat ?? '30'
+    element('.relief-intro').textContent=models[family].intro
+    axesLabels=Bio.axisNames(family)
+    shown=[]
+    habitat(false,saved?.frame)
+  }
+  switchModel(family)
   new ResizeObserver(resize).observe(element('.relief-plot'))
 }
 })()
