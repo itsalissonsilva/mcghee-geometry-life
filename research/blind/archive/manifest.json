@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "inputs": {
+    "sample.mjs": "a29c0a1d4633496001793191d9cb1ceee6876ee75e0195273e90c67534ac2045",
+    "../recovery/motion.mjs": "1cec2a482ca68dfeda32a9a16032618bc2fdbc08825a1760cacfcf3085a6df76",
+    "../recovery/grammar.mjs": "2922bfdd19b111265a214cf5a88c355b443a1833bf4b690e62c35215841df18d",
+    "measure.mjs": "a1002d3dba7340401cf6d2d29c08be9b235e9fc21a075df5a3c08680737ba141",
+    "selection.mjs": "447e1f96b5b83ec852949866daf6f85fc51d92a0623ebeccfeece5f12872e42f",
+    "worker.mjs": "cf2ec00bf90c7ef644c7204723cbe3a51ce4e9e99e4200dac196dfd5c994f0f8",
+    "run.mjs": "95ab88870e9f490572370d1a2d454b427f208e2d9cb481e270a8ff4f521f070b",
+    "files.mjs": "994a933eaeed4acf29ba93c5fe2d2e98b54915e7a125fed80a4677a9af5c2ad7"
+  },
+  "outputs": {
+    "screen.gz": "027bf4156dbbb622dea98be0e0c1b4930dbb686f10d4dc5f9bdb8af9fdebbcbd",
+    "extended.gz": "a070d9a88f9c57867e192320d5f5f34f6f8264a6b60d05e530e94738be566c8c",
+    "ids.json": "899519aa74b3dc3744b0b0f0f3e68903f548ffa9ac4f65bb7ad34282e78bb4db"
+  },
+  "structures": 73,
+  "draws": 4096,
+  "labels": [
+    "Breadth",
+    "Depth",
+    "Mean bend",
+    "Directness",
+    "Fork density",
+    "Link density",
+    "Turn alignment",
+    "Step growth",
+    "Radius growth",
+    "Thickness"
+  ],
+  "fields": 14,
+  "screen": {
+    "cap": 256,
+    "count": 299008,
+    "sites": 54681818,
+    "capped": 168091,
+    "linked": 81112,
+    "branched": 255178
+  },
+  "extended": {
+    "cap": 8192,
+    "count": 3000,
+    "sites": 3758941,
+    "capped": 252,
+    "linked": 1615,
+    "branched": 2697
+  },
+  "cells": 107226,
+  "diverse": 2700,
+  "controls": 300,
+  "seal": "1a616155d9b4a1767f2dc7b5de92397da684235bca0156f0b9f48eb2e253edd5"
+}

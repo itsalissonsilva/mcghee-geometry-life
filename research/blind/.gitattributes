@@ -1,0 +1,2 @@
+archive/*.json text eol=lf
+archive/*.gz binary

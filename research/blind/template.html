@@ -1,0 +1,105 @@
+<div class="ab-head">
+  <div>
+    <h1 id="ab-title">Blind <em>morphospace</em></h1>
+    <p>299,008 programs, 73 rule structures, one starting seed.</p>
+  </div>
+  <button class="pill filled" id="ab-reveal" aria-expanded="false" aria-controls="ab-comparison">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+    <span>Reveal McGhee’s examples</span>
+  </button>
+</div>
+<div id="ab-status" role="status" hidden></div>
+<div class="ab-toolbar">
+  <div class="ab-switch" id="ab-stage" role="group" aria-label="Growth budget">
+    <button data-stage="extended" aria-pressed="true">Extended · 3,000</button>
+    <button data-stage="screen" aria-pressed="false">All · 299,008</button>
+  </div>
+  <div class="ab-filter">
+    <select id="ab-filter" aria-label="Program filter">
+      <option value="any">All forms</option><option value="chain">Unbranched</option>
+      <option value="branched">Branched</option><option value="linked">With crossbars</option>
+      <option value="single">One state</option><option value="double">Two states</option>
+      <option value="diverse">Diversity selection</option><option value="control">Random controls</option>
+    </select>
+    <label><input type="checkbox" id="ab-complete"> Completed only</label>
+  </div>
+</div>
+<div id="ab-comparison" hidden>
+  <div class="ab-refrow">
+    <label for="ab-ref"><span aria-hidden="true">◇</span> Reference</label>
+    <select id="ab-ref"></select>
+    <button class="pill" id="ab-nearest">Find nearest</button>
+    <strong id="ab-distance"></strong>
+  </div>
+  <p id="ab-caveat">Distance compares ten traits across the current selection. Similar scores can describe different shapes. Each view has its own scale.</p>
+</div>
+<div class="ab-main">
+  <div class="ab-map">
+    <div class="ab-row">
+      <div class="ab-axes">
+        <label>X<select id="ab-x" aria-label="Horizontal axis"></select></label>
+        <label>Y<select id="ab-y" aria-label="Vertical axis"></select></label>
+      </div>
+      <button class="ab-tool" id="ab-reset-map" title="Reset zoom" aria-label="Reset map zoom"><svg><use href="#refresh"/></svg></button>
+    </div>
+    <canvas id="ab-chart"></canvas>
+    <div class="ab-row ab-caption"><span id="ab-count"></span><span>Pick a point · Scroll to zoom</span></div>
+  </div>
+  <div class="ab-inspector">
+    <div class="ab-row">
+      <form id="ab-find">
+        <label for="ab-id">Program</label><span>#</span><input id="ab-id" required inputmode="numeric" pattern="[0-9]{1,6}" size="6" title="Enter an ID from 1 to 299008">
+        <button title="Go to program" aria-label="Go to program">→</button>
+      </form>
+      <div class="ab-buttons">
+        <button id="ab-random" class="ab-tool" aria-label="Random program" title="Random program"><svg><use href="#shuffle"/></svg></button>
+        <button id="ab-home" class="ab-tool" aria-label="Reset camera" title="Reset camera"><svg><use href="#refresh"/></svg></button>
+      </div>
+    </div>
+    <div id="ab-pair">
+      <div><canvas id="ab-model" data-budget="17500000" aria-label="Selected program. Drag or use arrow keys to rotate."></canvas><span id="ab-model-name"></span></div>
+      <div id="ab-ref-panel" hidden><canvas id="ab-target" aria-label="Reference. Drag or use arrow keys to rotate."></canvas><span id="ab-target-name"></span></div>
+    </div>
+    <div class="ab-row ab-caption"><span id="ab-counts"></span><button id="ab-sweep" hidden>Show sections</button><span id="ab-cap"></span></div>
+    <div class="ab-row ab-time">
+      <button id="ab-play" aria-label="Play growth"></button>
+      <input type="range" id="ab-time" aria-label="Growth playback" min="0" max="100" step=".1" value="100">
+      <output for="ab-time">100%</output>
+    </div>
+  </div>
+</div>
+<div class="ab-row ab-rack"><h2 id="ab-neighbors">Nearby forms</h2>
+  <button id="ab-next">Next six <span aria-hidden="true">→</span></button>
+</div>
+<div id="ab-gallery"></div>
+<p id="ab-note"></p>
+<div class="ab-readout">
+  <div>
+    <h2>Measured traits</h2>
+    <table id="ab-table"><thead></thead><tbody></tbody></table>
+  </div>
+  <div>
+    <div class="ab-row"><h2>Growth program</h2><button class="pill" id="ab-save">JSON ↓</button></div>
+    <p id="ab-route"></p>
+    <div id="ab-rules"></div>
+    <p class="ab-muted">Drag a form to rotate it. A site records the position, orientation and radius of a growth step. Playback runs from the seed to the last recorded step. The measurements always use the full stored result.</p>
+  </div>
+</div>
+<details><summary>How the blind search worked</summary>
+  <div class="ab-prose">
+    <p>I tried every reachable routing in a grammar with one or two states. Each state produces one child, two children or a conditional fork. Each routing gets 4,096 reproducible draws of motion, scale and timing. All start at the origin with the same radius and orientation.</p>
+    <p>I screened each program up to 256 sites. For the longer runs I reserved 300 random controls and grouped the remaining programs by ten measurements, with six intervals per measurement. Within each occupied cell I kept the form with the most even radial spread about its center, with a penalty for very small samples. I chose 2,700 representatives by successively taking the one farthest from those already chosen.</p>
+    <p>Extended runs start from the same seed and allow up to 8,192 sites. A capped run stops before the next emission would exceed its budget. Completed runs reached the time horizon. Each point represents a program, so coincident points need not be distinct geometries. The screen samples a chosen distribution over parameters, and the extended set deliberately favors diversity.</p>
+    <p id="ab-audit"></p>
+  </div>
+</details>
+<details><summary>Reading the map and the comparisons</summary>
+  <div class="ab-prose">
+    <p>Brighter regions contain more programs in the displayed projection. Select a point to replay it, or focus the map and use arrow keys. Scroll to zoom, drag to pan and double-click to reset. The gallery ranks neighbors across all ten measurements, even when you change axes.</p>
+    <p>Breadth and depth compare the second and third principal spreads with the largest. Mean bend measures the angle between successive edges as a fraction of a half turn. Directness compares the straight distance from the seed with the path length. Turn alignment measures how consistently successive turns point about the same axis.</p>
+    <p>Fork density counts the fraction of growth edges produced in pairs. Link density counts crossbars per growth edge. Step and radius growth average logarithmic changes and map them to a scale where 0.5 means no net change. Thickness averages the radius divided by the sum of the radius and the incoming step length.</p>
+    <p>The archive was frozen before comparison. Reveal adds nine synthetic models based on forms discussed by McGhee. Diamonds mark their positions at the current site budget. I compare them with the same measurements, using root mean square distance with equal weights. A nearest neighbor gives a candidate to inspect. It cannot establish identical geometry, development or biological function.</p>
+    <p>The grammar already includes assumptions about local growth, including inherited spacing and periodic links. No reference geometry, parameter values or fitted growth programs entered the search. All forms are drawn from the sampled radii and edges. You can also display a single chain as a sweep through its oriented sections.</p>
+  </div>
+</details>
+<div class="ab-row ab-links"><a href="#research/plant/0/64">Trace fitting →</a><a href="#research/8579187/7">Lattice census →</a></div>
