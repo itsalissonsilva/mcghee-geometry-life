@@ -531,7 +531,7 @@ function openResearch(page){
   const show=()=>{
     if(el.hidden)return
     window[open]()
-    if(page!=='paired'&&page!=='atlas'&&!el.querySelector('.gr-back'))el.insertAdjacentHTML('afterbegin','<a class="gr-back" href="#research">← Growth clusters</a>')
+    if(page!=='paired'&&page!=='atlas'&&!el.querySelector('.gr-back'))el.insertAdjacentHTML('afterbegin','<a class="gr-back" href="#research/paired">← Growth clusters</a>')
   }
   if(window[open])return show()
   if(el.dataset.loading)return
@@ -578,7 +578,7 @@ function route(){
   hideTips()
   cancelAnimationFrame(mapFrame)
   const page=section!=='research'?section:/^\d+$/.test(second)?'research':
-    ['plant','shell','bryo','recovery'].includes(second)?'recovery':second==='atlas'?'atlas':'paired'
+    ['plant','shell','bryo','recovery'].includes(second)?'recovery':second==='paired'?'paired':'atlas'
   for(const el of all('main>section'))el.hidden=el.id!==page
   chooseFamily(section==='research'?family||'plant':which)
   all('nav a').forEach(a=>{
