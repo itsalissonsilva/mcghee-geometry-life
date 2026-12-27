@@ -1,0 +1,106 @@
+<div class="rs-lab">
+  <div class="rs-intro">
+    <div class="eyebrow">Research &nbsp; / &nbsp; 01</div>
+    <h1 id="census-title">Growth <em>census</em></h1>
+    <p>After eight generations, <strong id="rs-total"></strong> programs produce <strong id="rs-distinct"></strong> distinct geometries on a cubic lattice. Of these geometries, <strong id="rs-modal"></strong> have exactly four generating programs.</p>
+  </div>
+  <div class="rs-chart">
+    <div class="rs-switch" role="group" aria-label="Census distribution">
+      <button id="rs-show-geometry" aria-pressed="true">Programs per geometry</button>
+      <button id="rs-show-sites" aria-pressed="false">Occupied sites</button>
+    </div>
+    <div id="rs-geometry">
+      <div class="rs-row rs-sub"><span>Geometries · Log axes</span><button id="rs-frequency-csv">Distribution CSV ↓</button></div>
+      <div class="rs-plot">
+        <canvas id="rs-frequency" tabindex="0" role="slider" aria-label="Programs per final geometry" aria-describedby="rs-freq-help"></canvas>
+        <output id="rs-tip" hidden></output>
+      </div>
+      <div class="rs-row rs-lookup">
+        <span id="rs-selected"></span>
+        <button id="rs-next-form">Next form →</button>
+      </div>
+      <p id="rs-freq-help">Select a point or use the arrow keys to explore the counts.</p>
+      <div class="rs-shortcuts">
+        <button id="rs-single">One program</button>
+        <button id="rs-common">Most common</button>
+        <button id="rs-max">Most programs</button>
+      </div>
+    </div>
+    <div id="rs-occupancy" hidden>
+    <div class="rs-row rs-chart-head">
+      <span id="rs-observed"></span>
+      <select id="rs-states" aria-label="Filter by number of states">
+        <option value="0">All states</option><option value="1">1 state</option>
+        <option value="2">2 states</option><option value="3">3 states</option>
+        <option value="4">4 states</option>
+      </select>
+    </div>
+    <div class="rs-row rs-sub"><span id="rs-scope"></span><button id="rs-log" aria-pressed="true">Log scale</button></div>
+    <div class="rs-plot">
+      <canvas id="rs-bars" role="slider" tabindex="0" aria-label="Number of occupied sites" aria-describedby="rs-instruction"></canvas>
+      <output id="rs-pop" hidden></output>
+    </div>
+    <div class="rs-row rs-lookup">
+      <span id="rs-bin"></span>
+      <button id="rs-cycle" title="Show another program with this many sites">Next example <span aria-hidden="true">→</span></button>
+    </div>
+    <p id="rs-instruction">Select a bar to inspect a program with that many sites.</p>
+    </div>
+  </div>
+  <div class="rs-specimen">
+    <div class="rs-row">
+      <form id="rs-find">
+        <label for="rs-id">Program</label>
+        <span class="rs-number">#<input type="text" spellcheck="false" inputmode="numeric" id="rs-id" autocomplete="off" title="Enter a program ID and press Return"></span>
+        <button aria-label="Open program ID" title="Open program ID">↵</button>
+      </form>
+      <div class="rs-tools">
+        <button id="rs-random" title="Random program" aria-label="Random program"><svg><use href="#shuffle"/></svg></button>
+        <button id="rs-reset" title="Reset orientation" aria-label="Reset orientation"><svg><use href="#refresh"/></svg></button>
+      </div>
+    </div>
+    <div class="rs-orbit">
+      <canvas id="rs-view" data-ink="light" tabindex="0" aria-label="Three-dimensional growth. Drag or use the arrow keys to rotate. Use plus and minus to zoom."></canvas>
+      <span><svg><use href="#rotate"/></svg>Drag to rotate</span>
+    </div>
+    <div class="rs-stats" id="rs-values"></div>
+    <div class="rs-scrubber">
+      <button id="rs-play" aria-label="Play growth"></button>
+      <input id="rs-generation" aria-label="Generation" type="range" min="1" max="8" step="1" value="8">
+      <label for="rs-generation">Generation <output id="rs-depth"></output></label>
+    </div>
+    <div class="rs-match">
+      <button id="rs-prev" aria-label="Previous program with this final geometry" disabled>←</button>
+      <span id="rs-same" aria-live="polite">Loading matching programs…</span>
+      <button id="rs-next" aria-label="Next program with this final geometry" disabled>→</button>
+    </div>
+  </div>
+</div>
+<section class="rs-plates" aria-label="Specimens">
+  <div class="rs-row"><h2>Selected programs</h2><button id="rs-record"></button></div>
+  <p id="rs-finding" hidden>Eight programs reach 433 sites by generation eight. Four trace form A and four trace its mirror image, B. Within each group the same segments appear at the same generations after rotation about the starting point.</p>
+  <div id="rs-gallery"></div>
+</section>
+<div class="rs-bottom">
+  <section>
+    <div class="rs-row"><h2>Growth rules</h2><button id="rs-save">Program JSON ↓</button></div>
+    <p id="rs-meta"></p>
+    <table>
+      <thead><tr><th>From</th><th>Move</th><th>New axes</th><th>To</th></tr></thead>
+      <tbody id="rs-rules"></tbody>
+    </table>
+    <p>Each move produces one child. Read the move in the parent’s local frame. The three signed axes give the child’s X, Y and Z directions in that same frame. All rows for a state run together.</p>
+  </section>
+  <section>
+    <div class="rs-row"><h2>Counting programs</h2><button id="rs-csv">Census CSV ↓</button></div>
+    <p>Starting in state A, a program can use up to four states. Each state emits zero, one or two children, with at most four emissions across the rules. Each emission specifies a unit step and one of 24 cube rotations.</p>
+    <dl id="rs-counts"></dl>
+    <p>Two programs share a geometry if their undirected segments coincide after a cube rotation about the starting point at generation eight. Mirror images stay separate unless a rotation relates them. The order of the moves and repeated visits to a site do not affect this comparison.</p>
+    <p id="rs-result"></p>
+    <details><summary>Measurement and verification</summary>
+      <p id="rs-checks"></p>
+      <p>The first chart counts geometries by the number of programs that produce them at generation eight. Both axes use a logarithmic scale. Switch between matching programs at an earlier generation to compare their development.</p>
+      <p>Occupied sites counts each position once and updates as the program grows. Its optional log scale plots the logarithm of one plus the count. Dimension counts independent lattice axes. The census CSV includes every nonempty cell with up to eight example IDs, and the program field accepts any ID in the census.</p>
+    </details>
+  </section>
+</div>
