@@ -520,7 +520,32 @@ new ResizeObserver(makeMap).observe(field)
 $('#load-form').onclick=()=>window.inspectForm(family,pick)
 
 function href(page,kind){
+  if(page==='research')return '#research'
   return '#'+(page==='explorer'?names[kind]:page+(kind==='shell'?'':'/'+names[kind]))
+}
+function openResearch(page){
+  const el=$('#'+page)
+  const [file,open]={
+    atlas:['blind','openAtlas'],research:['census','openCensus'],recovery:['recovery','openRecovery']
+  }[page]
+  const show=()=>{
+    if(el.hidden)return
+    window[open]()
+    if(page!=='atlas'&&!el.querySelector('.gr-back'))el.insertAdjacentHTML('afterbegin','<a class="gr-back" href="#research">← Blind search</a>')
+  }
+  if(window[open])return show()
+  if(el.dataset.loading)return
+  el.dataset.loading='true'
+  el.textContent='Loading experiment…'
+  const script=document.createElement('script')
+  script.src='research/'+file+'.js'
+  script.onload=show
+  script.onerror=()=>{
+    delete el.dataset.loading
+    el.innerHTML='Could not load the experiment. <button class="pill">Try again</button>'
+    el.querySelector('button').onclick=()=>openResearch(page)
+  }
+  document.head.append(script)
 }
 function chooseFamily(kind){
   if(family===kind)return
@@ -544,7 +569,7 @@ window.inspectForm=(kind,p)=>{
 }
 function route(){
   const [first,second]=location.hash.slice(1).split('/')
-  section=!first?'landscape':['map','landscape'].includes(first)?first:'explorer'
+  section=!first?'landscape':['map','landscape','research'].includes(first)?first:'explorer'
   const slug=section==='explorer'?first:second
   const which=!first?'plant':Object.keys(names).find(k=>names[k]===slug)||'shell'
   if(reader.open)reader.close()
@@ -552,8 +577,10 @@ function route(){
   if(viewer.classList.contains('expanded'))expand(false)
   hideTips()
   cancelAnimationFrame(mapFrame)
-  for(const el of all('main>section'))el.hidden=el.id!==section
-  chooseFamily(which)
+  const page=section!=='research'?section:/^\d+$/.test(second)?'research':
+    ['plant','shell','bryo','recovery'].includes(second)?'recovery':'atlas'
+  for(const el of all('main>section'))el.hidden=el.id!==page
+  chooseFamily(section==='research'?family||'plant':which)
   all('nav a').forEach(a=>{
     const key=a.dataset.view
     a.href=href(key,family)
@@ -562,6 +589,7 @@ function route(){
   })
   if(section==='map')mapSetup()
   if(section==='landscape')window.initLandscape(family)
+  if(section==='research')openResearch(page)
   const slot=$('#'+section+' .family-slot')
   if(slot){
     slot.setAttribute('role','group')

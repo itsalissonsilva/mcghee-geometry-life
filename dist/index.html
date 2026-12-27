@@ -9,6 +9,9 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="landscape.css">
+  <link rel="stylesheet" href="research/census.css">
+  <link rel="stylesheet" href="research/recovery.css">
+  <link rel="stylesheet" href="research/blind.css">
   <script defer src="forms.js"></script>
   <script defer src="shell.js"></script>
   <script defer src="growth.js"></script>
@@ -43,12 +46,16 @@
         <a href="#landscape/plants" data-view="landscape" aria-current="page">Adaptive landscape</a>
         <a href="#plants" data-view="explorer">Explorer</a>
         <a href="#map/plants" data-view="map">Form map</a>
+        <a href="#research" data-view="research">Research</a>
       </nav>
       <button id="notes" class="pill" aria-label="Book notes" title="Book notes"><svg><use href="#book"/></svg><span>Book notes</span></button>
     </div>
   </header>
   <main class="wrap">
     <section id="landscape" aria-labelledby="relief-title"></section>
+    <section id="atlas" aria-labelledby="ab-title" hidden></section>
+    <section id="recovery" aria-labelledby="gr-title" hidden></section>
+    <section id="research" aria-labelledby="census-title" hidden></section>
     <section id="explorer" hidden aria-labelledby="main-title">
       <div class="workbench">
         <div class="intro">
