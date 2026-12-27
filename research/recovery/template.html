@@ -1,0 +1,83 @@
+<div class="gr-heading">
+  <div>
+    <h1 id="gr-title">Recovering <em>growth rules</em></h1>
+    <p>Fit one grammar to early growth and test it on the rest of each synthetic form.</p>
+  </div>
+  <a href="#research/8579187/7" class="gr-history pill"><svg aria-hidden="true"><use href="#grid"/></svg> Lattice census</a>
+</div>
+<div class="gr-bench">
+  <div class="gr-visual">
+    <div class="gr-row gr-tools">
+      <div id="gr-modes" class="gr-group" role="group" aria-label="Specimen view">
+        <button data-mode="model" aria-pressed="true">Recovered</button>
+        <button data-mode="reference" aria-pressed="false">Reference</button>
+        <button data-mode="overlay" aria-pressed="false">Overlay</button>
+      </div>
+      <span id="gr-compact"></span>
+      <button id="gr-home" class="gr-icon" title="Reset camera" aria-label="Reset camera"><svg><use href="#refresh"/></svg></button>
+    </div>
+    <div class="gr-window">
+      <canvas id="gr-view" aria-label="Growth model. Drag or use the arrow keys to rotate. Focus and scroll to zoom."></canvas>
+      <button id="gr-observed" title="Jump to the end of the observation window"><canvas id="gr-input" tabindex="-1" aria-hidden="true"></canvas><span id="gr-cut-label"></span></button>
+      <span id="gr-busy" role="status" hidden>Fitting rules…</span>
+    </div>
+    <div class="gr-row gr-caption"><span id="gr-legend">Drag to rotate · Click and scroll to zoom</span><span id="gr-phase"></span></div>
+    <div class="gr-playback">
+      <button id="gr-play" class="gr-icon" aria-label="Play growth"></button>
+      <div class="gr-track"><input type="range" id="gr-time" min="0" max="100" value="100" step="0.1" aria-label="Growth time"><i></i></div>
+      <output for="gr-time" id="gr-now">100%</output>
+    </div>
+  </div>
+  <div class="gr-panel">
+    <div id="gr-choices" role="group" aria-label="Synthetic reference"></div>
+    <div class="gr-row gr-select">
+      <select id="gr-variant" aria-label="Reference form"></select>
+      <button id="gr-random" class="pill" title="Draw new parameters and fit again"><svg aria-hidden="true"><use href="#shuffle"/></svg> New sample</button>
+    </div>
+    <div class="gr-row"><span>Growth observed</span><span id="gr-size"></span></div>
+    <div class="gr-group" id="gr-cuts" role="group" aria-label="Fraction of growth time observed"></div>
+    <div class="gr-results" aria-live="polite">
+      <div class="gr-row"><span id="gr-test-label">Prediction on unseen growth</span><a href="#gr-details" id="gr-info" aria-label="How predictions are scored" title="How predictions are scored"><svg><use href="#info"/></svg></a></div>
+      <div class="gr-score"><strong id="gr-percent"></strong><div id="gr-counts"></div></div>
+      <div id="gr-feedback"></div>
+    </div>
+    <div class="gr-row gr-edit"><span>Adjust the inferred rule</span><button id="gr-restore">Reset</button></div>
+    <div class="gr-tweak"><label for="gr-gain">Turn</label><input id="gr-gain" type="range" min="55" max="145" value="100"><output for="gr-gain"></output></div>
+    <div class="gr-tweak"><label for="gr-step">Step length</label><input id="gr-step" type="range" min="70" max="130" value="100"><output for="gr-step"></output></div>
+    <div class="gr-tweak" id="gr-spacing"><label for="gr-span">Fork threshold</label><input id="gr-span" type="range" min="80" max="120" value="100"><output for="gr-span"></output></div>
+  </div>
+</div>
+<div class="gr-row gr-program">
+  <h2>Inferred program</h2>
+  <button id="gr-download" class="pill"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Program JSON</button>
+</div>
+<div class="gr-explain">
+  <div><h3 id="gr-name"></h3><p id="gr-summary"></p>
+    <table aria-label="Measurements after prediction" id="gr-traits">
+      <thead><tr><th>Trait</th><th>Reference</th><th>Model</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="gr-observation"></p>
+  </div>
+  <div id="gr-rules"></div>
+</div>
+<details id="gr-details">
+  <summary>What the grammar knows and how the test works</summary>
+  <div class="gr-method">
+    <div><h3>Measurements</h3><p>Each example is an idealized model of a form discussed by McGhee. I give the fitter only the early sites, including their times, positions, orientations, radii, ordered parent connections and crossbars. The renderer separately receives the choice of drawing tubes along the edges or joining successive circular sections.</p>
+      <p>The percentage refers to elapsed growth time. In a branching crown, the last few divisions account for most sites.</p></div>
+    <div><h3>Rule search</h3><p>Every tip makes one or two descendants. I test 17 ways to assign up to two states to those descendants, then fit local shifts, turns, scaling and timing. Decisions can depend on age, time, height, width, step length or estimated neighbor span.</p>
+      <p>Span extrapolates the motion between successive sites of a parent axis to estimate where adjacent tips would lie. A fork can separate its daughters along that motion. A periodic rule can join neighboring tips of equal age.</p></div>
+    <div><h3>Prediction</h3><p>The fitted program starts again from one seed and grows to the same time limit. I compare only sites after the cutoff. Each match needs the same branch address, time, position, radius and orientation. Position tolerance is 0.001% of the reference diagonal.</p>
+      <p>The site score divides twice the matches by the sum of predicted and reference site counts. Extra sites lower the score. I also measure the root mean square position error at shared addresses as a fraction of the reference diagonal, and check crossbars separately by their endpoint addresses.</p></div>
+  </div>
+</details>
+<details>
+  <summary>Biological scope and model sources</summary>
+  <div class="gr-method">
+    <div><h3>Branching plants</h3><p>These deterministic shoots use equal bifurcation, rotation of the branching plane and taper. The model omits spore capsules and competition for light. See <a href="https://www.nationalacademies.org/read/4910/chapter/11">Niklas on early plant form</a>.</p></div>
+    <div><h3>Coiled shells</h3><p>Successive circular apertures expand and rotate around a common axis. Shading marks the sampled sections. Ribs and other ornament are omitted from the geometry. See <a href="https://www.palaeo-electronica.org/content/2015/1120-gastropod-heterochrony-model">the Raup coiling model</a>.</p></div>
+    <div><h3>Bryozoan colonies</h3><p>A helical axis carries a branching sheet with regular crossbars. The spacing rule approximates the geometry of <i>Archimedes</i>. See <a href="https://palaeo-electronica.org/2006_2/helical/helical.pdf#page=5">the helical growth model</a>.</p></div>
+  </div>
+  <p>These tests measure recovery of synthetic geometry. The reference equations and the grammar share modeling assumptions. The experiment cannot establish how a fossil grew or whether a form was adaptive. The book is George McGhee’s <a href="https://doi.org/10.1017/CBO9780511618369"><i>The Geometry of Evolution</i></a>.</p>
+</details>
