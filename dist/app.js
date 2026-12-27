@@ -370,7 +370,7 @@ function makeMap(){
   field.height=Math.round(height*ratio)
   const cx=d=>X(d)*width,cy=w=>Y(w)*height
   g.scale(ratio,ratio)
-  g.fillStyle='#111b22'
+  g.fillStyle='#111111'
   g.fillRect(0,0,width,height)
   const [xs,ys]=group.ticks
   $('#axes').replaceChildren()
@@ -414,7 +414,7 @@ function makeMap(){
       g.lineTo(cx(d),cy(1/d))
     }
     g.setLineDash([6,5])
-    g.strokeStyle='#f3ba80'
+    g.strokeStyle='#ffffff'
     g.lineWidth=1.7
     g.stroke()
     g.setLineDash([])
@@ -427,9 +427,9 @@ function makeMap(){
   for(const [,a,b] of dotExamples()) {
     g.beginPath()
     g.arc(clamp(cx(a),5,width-5),clamp(cy(b),5,height-5),5,0,tau)
-    g.fillStyle='#7ee6db'
+    g.fillStyle='#bcbcbc'
     g.fill()
-    g.strokeStyle='#152530'
+    g.strokeStyle='#161616'
     g.stroke()
   }
   mapBase=document.createElement('canvas')
@@ -449,14 +449,14 @@ function displayPoint(){
   g.stroke()
   g.beginPath()
   g.arc(cx,cy,7,0,tau)
-  g.fillStyle='#f3ba80'
+  g.fillStyle='#ffffff'
   g.fill()
   g.lineWidth=2
-  g.strokeStyle='#101b22'
+  g.strokeStyle='#101010'
   g.stroke()
   g.beginPath()
   g.arc(cx,cy,11,0,tau)
-  g.strokeStyle='#fff0de'
+  g.strokeStyle='#ffffff'
   g.stroke()
   if(family==='shell'){
     const {w,d}=pick
@@ -544,17 +544,18 @@ window.inspectForm=(kind,p)=>{
 }
 function route(){
   const [first,second]=location.hash.slice(1).split('/')
-  section=['map','landscape'].includes(first)?first:'explorer'
+  section=!first?'landscape':['map','landscape'].includes(first)?first:'explorer'
   const slug=section==='explorer'?first:second
-  const which=Object.keys(names).find(k=>names[k]===slug)||'shell'
+  const which=!first?'plant':Object.keys(names).find(k=>names[k]===slug)||'shell'
   if(reader.open)reader.close()
+  if($('#method')?.open)$('#method').close()
   if(viewer.classList.contains('expanded'))expand(false)
   hideTips()
   cancelAnimationFrame(mapFrame)
   for(const el of all('main>section'))el.hidden=el.id!==section
   chooseFamily(which)
-  all('nav a').forEach((a,i)=>{
-    const key=['explorer','map','landscape'][i]
+  all('nav a').forEach(a=>{
+    const key=a.dataset.view
     a.href=href(key,family)
     if(key===section)a.setAttribute('aria-current','page')
     else a.removeAttribute('aria-current')
@@ -565,7 +566,7 @@ function route(){
   if(slot){
     slot.setAttribute('role','group')
     slot.setAttribute('aria-label','Organism')
-    slot.innerHTML=Object.entries(Bio.groups).map(([kind,config])=>
+    slot.innerHTML=['plant','bryo','shell'].map(k=>[k,Bio.groups[k]]).map(([kind,config])=>
       '<a href="'+href(section,kind)+'" '+(family===kind?'aria-current="true"':'')+'><svg aria-hidden="true"><use href="#s-'+kind+'"/></svg>'+config.label+'</a>'
     ).join('')
   }

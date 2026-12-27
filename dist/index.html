@@ -3,17 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090e13">
-  <title>The Geometry of Possible Life | Morphospace</title>
+  <meta name="theme-color" content="#000000">
+  <title>The Geometry of Possible Life</title>
   <meta name="description" content="Grow shells, branching plants and helical bryozoan colonies, then follow populations across adaptive landscapes in this interactive companion to George McGhee’s The Geometry of Evolution.">
-  <link rel="icon" href="spiral.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="models/ammonite.png">
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="landscape.css">
   <script defer src="forms.js"></script>
   <script defer src="shell.js"></script>
   <script defer src="growth.js"></script>
   <script defer src="bio.js"></script>
+  <script defer src="plants.js"></script>
+  <script defer src="drag.js"></script>
+  <script defer src="performance.js"></script>
   <script defer src="landscape.js"></script>
   <script defer src="app.js"></script>
 </head>
@@ -37,17 +39,17 @@
   </svg>
   <header class="bar">
     <div class="wrap">
-      <a class="brand" href="#explorer"><img src="spiral.svg" width="38" height="38" alt="">Morphospace</a>
       <nav aria-label="Experiments">
-        <a href="#explorer" aria-current="page">Explorer</a>
-        <a href="#map">Form map</a>
-        <a href="#landscape">Adaptive landscape</a>
+        <a href="#landscape/plants" data-view="landscape" aria-current="page">Adaptive landscape</a>
+        <a href="#plants" data-view="explorer">Explorer</a>
+        <a href="#map/plants" data-view="map">Form map</a>
       </nav>
-      <button id="notes" class="pill"><svg><use href="#book"/></svg>Book notes</button>
+      <button id="notes" class="pill" aria-label="Book notes" title="Book notes"><svg><use href="#book"/></svg><span>Book notes</span></button>
     </div>
   </header>
   <main class="wrap">
-    <section id="explorer" aria-labelledby="main-title">
+    <section id="landscape" aria-labelledby="relief-title"></section>
+    <section id="explorer" hidden aria-labelledby="main-title">
       <div class="workbench">
         <div class="intro">
           <div class="family-slot"></div>
@@ -65,7 +67,7 @@
           <div class="stage" tabindex="0" role="group" aria-label="3D shell. Drag or use arrow keys to rotate. Use plus and minus to zoom.">
             <div class="instrument" aria-hidden="true">
               <canvas id="guide"></canvas>
-              <img id="cached" src="models/ammonite.png" alt="" draggable="false" fetchpriority="high">
+              <img id="cached" src="models/ammonite.png" alt="" draggable="false" loading="lazy">
               <canvas id="shell" hidden></canvas>
             </div>
           </div>
@@ -118,7 +120,6 @@
         <p class="example-text"></p>
       </div>
     </section>
-    <section id="landscape" hidden></section>
   </main>
   <dialog id="reader" aria-labelledby="notes-title">
     <div class="bar-reader">
@@ -133,27 +134,30 @@
       <h3>From growth to form <small>Chapter 4</small></h3>
       <p>David Raup described shells by following the opening as it grows and turns. In the <a href="#explorer">shell explorer</a>, a circle sweeps out the tube. W sets its expansion per turn, D sets its distance from the axis and T sets how far it rises relative to its radial growth.</p>
       <p>The presets illustrate shapes. The ribs are decorative and the view rescales to fit each shell, so size on screen tells you nothing about the size of the animal.</p>
-      <h3>Height and spore dispersal <small>Chapter 5, pp. 82 to 89</small></h3>
+      <h3>Light and spore dispersal <small>Chapter 5, pp. 82 to 89</small></h3>
       <p>On a leafless plant, the stems intercept sunlight and support the capsules that release spores. Adding forks can increase the number of capsules. Spreading the stems apart can also lower the tips and increase the load on the base.</p>
-      <p>In the <a href="#plants">plant explorer</a>, set branching chance to 100% and vary the branch angle. The count stays at 128 while the mean height changes. Each gold tip represents a spore capsule, and the main stem supplies the unit of height.</p>
+      <p>In the <a href="#plants">plant explorer</a>, set branching chance to 100% and vary the branch angle. The count stays at 128 while the mean height changes. Each swollen tip represents a spore capsule, and the main stem supplies the unit of height.</p>
+      <p>On the <a href="#landscape/plants">plant landscape</a>, compare a narrow crown with one whose forks spread out. Follow each population with the slider set to light interception, then try spore dispersal alone.</p>
       <p>Karl Niklas gave each daughter shoot its own branching probability and angles. Here the two daughters share these settings, and branching stops after seven levels. The <i>Cooksonia</i> preset is a sketch inspired by early land plants.</p>
       <h3>A spiral of filter feeders <small>Chapters 6 and 7</small></h3>
       <p>The <a href="#bryozoans">bryozoan explorer</a> follows the geometry of <i>Archimedes</i>, a fossil colony of small animals called zooids. A spiral sheet of branches carried the zooids into the current, where they could filter food from the water.</p>
       <p>Try <a href="#map/bryozoans">Crowded sheets and Wide gaps</a> on the map. When the sheets are close together, water meets resistance. When they are far apart, water can pass through without bringing food within reach.</p>
-      <p>The simplified colony grows for 2.8 turns around a core of radius 2. Each turn rises by 72 × ELEV. BWANG measures the angle from the vertical, and XMIN sets the spacing at which a branch forks. The fine crossbars and cups suggest surface detail. The model measures geometry and does not simulate water flow.</p>
+      <p>The simplified colony grows for 2.8 turns around a core of radius 2. Each turn rises by 72 × ELEV. BWANG measures the angle from the vertical, and XMIN sets the spacing at which a branch forks. The fine crossbars and cups suggest surface detail. The <a href="#landscape/bryozoans">colony landscape</a> estimates how the geometry affects filtration. Its scores are approximations.</p>
       <h3>Limits and exceptions <small>Chapters 5, 7 and 8</small></h3>
-      <p>On the <a href="#map">form map</a>, increasing W or D eventually opens a gap between turns. A loose coil can make swimming less efficient, yet we find loose coils in the fossil record. The cost of a shape depends on how the animal lives.</p>
+      <p>On the <a href="#map">form map</a>, increasing W or D eventually opens a gap between turns. A loose coil can make swimming less efficient, yet we find loose coils in the fossil record. The <a href="#landscape">shell landscape</a> compares drag in water with the gain in diameter per turn.</p>
       <p>Development can also limit which forms arise. A brachiopod grows two valves that have to meet at a hinge. A growth rule that works for a single shell can put the two valves in each other’s way.</p>
       <h3>Two paths to one peak <small>Chapters 1 to 3 and 6</small></h3>
-      <p>McGhee uses landscape height to represent how well a form performs in an environment. In the <a href="#landscape">adaptive landscape</a>, follow two populations from different starting points. When both approach the same peak, you have a model of convergence.</p>
+      <p>McGhee uses landscape height to represent how well a form performs in an environment. In the <a href="#landscape/plants">adaptive landscape</a>, follow two populations from different starting points. When both approach the same peak, you have a model of convergence.</p>
       <p>The spiral feeding sheets of <i>Archimedes</i> and living <i>Bugula</i> evolved independently. Another example pairs the ammonoid <i>Crioceras</i> with the nautiloid <i>Aphetoceras</i>. The two lineages evolved similar open coils hundreds of millions of years apart.</p>
       <h3>Reading and sources</h3>
       <ul>
         <li><a href="https://doi.org/10.1017/CBO9780511618369" target="_blank" rel="noopener">McGhee, The Geometry of Evolution</a>. The <a href="https://assets.cambridge.org/97805218/49425/frontmatter/9780521849425_frontmatter.pdf" target="_blank" rel="noopener">table of contents</a> lists the topics by chapter.</li>
         <li><a href="https://eps.rutgers.edu/images/Publications_PDFS/McGhee2015.full.pdf" target="_blank" rel="noopener">McGhee, Limits in the evolution of biological form</a> (2015). Shell examples, constraints and measurements.</li>
+        <li><a href="https://palass.org/sites/default/files/media/publications/palaeontology/volume_19/vol19_part3_pp539-563.pdf#page=5" target="_blank" rel="noopener">Chamberlain on shell drag</a> (1976). Table 1 gives the towing data for circular apertures.</li>
         <li><a href="https://doi.org/10.1186/s12918-015-0149-z" target="_blank" rel="noopener">Evolutionary tradeoffs, Pareto optimality and the morphology of ammonite shells</a> (2015). Shell geometry and performance.</li>
         <li><a href="https://www.nationalacademies.org/read/4910/chapter/11" target="_blank" rel="noopener">Karl Niklas on early vascular plants</a>. Branching rules and tradeoffs between light interception, support and reproduction.</li>
         <li><a href="https://palaeo-electronica.org/2006_2/helical/helical.pdf" target="_blank" rel="noopener">Raup, McGhee and McKinney on helical colonies</a> (2006). The model behind the colony controls.</li>
+        <li><a href="https://journals.ku.edu/treatiseonline/article/view/4952" target="_blank" rel="noopener">McKinney and Wyse Jackson on fenestrate bryozoans</a> (2015). Figures 50 and 51 describe the geometric indices.</li>
       </ul>
     </article>
   </dialog>

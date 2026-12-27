@@ -1,313 +1,145 @@
-#landscape:not([hidden]) {
-  --creek: #7ee6db;
-  width: min(88.5%, 1480px);
-  margin: auto;
-  min-height: calc(100svh - var(--top) - 1px);
-  padding: clamp(1.5rem, 4vh, 4rem) 0;
-  display: grid;
-  align-content: center;
-  align-items: center;
-  grid-template-columns: minmax(332px, 36%) minmax(0, 1fr);
-  column-gap: 3.5%;
-  grid-template-areas:
-    "copy graphic"
-    "controls graphic";
-  color: var(--ink);
-  font-family: var(--sans);
+#landscape{
+  width:min(88.5%,1480px); margin:auto;
+  min-height:calc(100svh - var(--top) - 1px);
+  padding:clamp(26px,5vh,78px) 0;
+  display:grid; align-content:center; align-items:center;
+  grid-template-columns: minmax(337px,34%) minmax(0,1fr);
+  column-gap:5%; grid-template-areas:"copy graphic" "controls graphic";
+}
+#landscape p{color:var(--muted);line-height:1.56;text-wrap:pretty}
+.relief-copy{grid-area:copy;align-self:end}
+#relief-title{font-size:clamp(3.4rem,min(6.3vw,9.5vh),6.8rem);line-height:.96;margin:clamp(18px,3.3vh,42px) 0 clamp(16px,2.6vh,30px)}
+#relief-title em{display:block;color:#e1e1e1}
+.relief-intro{font-size:clamp(1rem,1.18vw,1.15rem);max-width:27em}
+.relief-controls{grid-area:controls;align-self:start;margin-top:clamp(23px,4vh,52px)}
+.relief-row,.plot-actions,.scores>div,#space-control label{display:flex;align-items:center;justify-content:space-between}
+.weight-label{font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:#ddd}
+.relief-reset,.explain{color:#aaa;font-size:.86rem;gap:7px;min-height:30px}
+.relief-reset svg,.explain svg{height:16px;width:16px}
+.relief-reset:hover,.explain:hover{color:white}
+.relief-endpoints,#space-control label{margin-top:.75rem;font-size:clamp(.85rem,1.05vw,.99rem);color:#ccc}
+.relief-endpoints b,#space-control output{font-variant-numeric:tabular-nums;color:#fff;font-weight:500}
+.relief-endpoints span{display:flex;gap:6px}
+.relief-controls input{
+  appearance:none;width:100%;display:block;cursor:pointer;margin:4px 0 0;height:24px;
+  background:linear-gradient(to right,#eee var(--pos),#4d4d4d var(--pos)) left center/100% 3px no-repeat;
+}
+.relief-controls input::-webkit-slider-thumb{appearance:none;border-radius:50%;width:15px;height:15px;background:white;box-shadow:0 0 0 3px black}
+.relief-controls input::-moz-range-thumb{border:2px solid black;border-radius:50%;width:15px;height:15px;background:white}
+.relief-controls input:hover::-webkit-slider-thumb{box-shadow:0 0 0 6px #ffffff29}
+.relief-readout,.relief-actions{display:grid;gap:clamp(7px,.75vw,13px)}
+.relief-readout{grid-template-columns:repeat(2,minmax(0,1fr));margin:clamp(1rem,2.6vh,2rem) 0 12px}
+.relief-pop,.relief-actions button{
+  border:1px solid #373737;border-radius:7px;
+  font-size:clamp(.85rem,1.04vw,1rem);min-height:46px;gap:7px;
+}
+.relief-pop:hover,.relief-actions button:enabled:hover{border-color:#999;background:#121212}
+.relief-pop{
+  justify-content:space-around;padding:7px 9px;gap:3px;
+  text-align:left;font-size:.8rem;color:#aaa
+}
+.relief-pop canvas{width:clamp(46px,4.6vw,69px);height:auto;filter:grayscale(1) brightness(1.42)}
+.relief-pop[aria-pressed=true]{border-color:#bbb;background:#111}
+.relief-pop span:first-child,.pop-tag{
+  display:inline-grid;place-items:center;border:1px solid #eee;border-radius:50%;
+  background:white;color:#000;flex:none;width:22px;height:22px;font-size:.8rem;font-weight:600;
+}
+.relief-pop:nth-child(2) span:first-child,.pop-tag.dark{color:white;background:#080808}
+.relief-pop strong{display:block;color:var(--ink);font:400 clamp(1rem,1.25vw,1.2rem)/1.4 Consolas,monospace}
+.relief-actions{grid-template-columns:1.3fr .64fr 1.14fr}
+.relief-actions svg{width:13px;height:13px}
+.relief-actions .relief-run{background:white;border-color:#fff;color:#000;font-weight:600}
+.relief-run svg{fill:currentColor;stroke:none}
+.relief-actions .relief-run:hover:enabled{background:#ddd;border-color:#ddd}
+#landscape .relief-outcome{font-size:.91rem;line-height:1.5;margin-top:clamp(14px,2.4vh,28px);min-height:3em;color:#999}
+.relief-figure{grid-area:graphic;width:100%;margin:0 auto;position:relative;max-width:max(572px,calc(111vh - 158px))}
+.plot-actions{position:relative;z-index:2;margin:0 1% -.7rem 3%}
+.view-switch{display:flex;border-radius:6px;padding:2px;border:1px solid #333}
+.view-switch button{color:#aaa;font-size:.81rem;min-height:29px;padding:0 13px;border-radius:4px}
+.view-switch button[aria-pressed=true]{background:#292929;color:white}
+.view-switch button:hover{color:white}
+.relief-plot{width:100%;aspect-ratio:1/.755;position:relative}
+.relief-plot canvas{position:absolute;width:100%;height:100%;inset:0;filter:none}
+.relief-plot canvas[tabindex]{cursor:crosshair;touch-action:manipulation}
+.relief-figure figcaption{width:86%;margin:auto;font-size:clamp(.84rem,1.04vw,1rem);font-variant-numeric:tabular-nums}
+.position{display:flex;gap:10px;justify-content:center;align-items:center;color:#eee}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:7%;margin-top:clamp(13px,2.3vh,24px)}
+.scores>div{flex-wrap:wrap;color:var(--muted)}
+.scores strong{font-weight:500;color:white}
+.scores i{width:100%;height:3px;background:linear-gradient(to right,#eee var(--score),#333 var(--score));margin-top:7px}
+#method{background:#111;color:white;width:min(93%,630px);padding:0;border:1px solid #3d3d3d;border-radius:12px;max-height:87svh;overscroll-behavior:contain}
+#method::backdrop{background:#000c;backdrop-filter:blur(6px)}
+#method article{padding:5% 7% 7%}
+#method h2{font:400 2.3rem/1.15 var(--serif);letter-spacing:-.035em}
+#method h3{font:400 1.48rem var(--serif);margin-top:1.1em}
+#landscape #method p{margin:.68rem 0;color:#c6c6c6}
+#landscape #method a{text-underline-offset:3px;color:white}
+#landscape #method :is(#detail-value,.formula){color:white;font-size:.93rem;font-variant-numeric:tabular-nums}
+#method .formula{padding:14px;background:#1e1e1e;border-radius:6px}
+@media(min-width:851px) and (max-height:795px){
+  #landscape{padding:20px 0}
+  #relief-title{font-size:clamp(3.2rem,8.5vh,4.5rem);margin:15px 0}
+  #landscape p{line-height:1.45}
+  .relief-controls{margin-top:17px}
+  .relief-endpoints,#space-control label{margin-top:6px}
+  .relief-readout{margin:12px 0 10px}
+  .relief-pop canvas{width:49px}
+  #landscape .relief-outcome{margin-top:12px;font-size:.875rem}
+}
+@media(min-width:851px) and (max-width:1080px){
+  #landscape{width:90%;column-gap:2%}
+  .relief-figure figcaption{width:94%}
+  .scores{gap:4%}
+}
+@media(max-width:850px){
+  #landscape{width:min(90%,600px);grid-template-columns:100%;grid-template-areas:"copy" "graphic" "controls";padding:25px 0}
+  #relief-title{font-size:clamp(2.05rem,9.35vw,3.9rem);margin:1.4rem 0 .85rem}
+  #relief-title em{display:inline}
+  .relief-intro{max-width:none}
+  .relief-figure{margin:18px auto 0}
+  .plot-actions{margin:0 0 -3%}
+  .relief-figure figcaption{width:96%}
+  .relief-controls{margin-top:24px;padding-top:14px;border-top:1px solid var(--line)}
+  .relief-endpoints,#space-control label{margin-top:7px}
+  .relief-readout{margin:12px 0 10px}
+  .relief-pop canvas{width:48px}
+  #landscape .relief-outcome{min-height:0}
+}
+@media(max-width:520px){
+  #landscape{padding-top:18px}
+  #relief-title{margin:18px 0 12px}
+  .relief-intro{font-size:.945rem}
+  #landscape p{line-height:1.45}
+  .relief-figure{margin-top:11px}
+  .relief-figure figcaption{font-size:clamp(.71rem,3.17vw,.89rem);width:100%}
+  .plot-actions{margin:0 0 -1%}
+  .scores{gap:5%;margin-top:11px}
+  .relief-controls{margin-top:17px;padding-top:10px}
+  .view-switch button{min-height:26px}
+  .relief-endpoints{font-size:clamp(.72rem,3.35vw,.9rem)}
+  .relief-pop{padding:6px 4px}
+  .relief-actions button{font-size:clamp(.73rem,3.35vw,.9rem);gap:5px}
+}
+@media(max-width:370px){
+  .relief-pop canvas{width:39px}
+  .relief-actions svg{display:none}
+  .relief-endpoints span{gap:3px}
+  .scores{gap:3%}
 }
 
-#landscape p, #landscape figure {
-  margin: 0;
+.scores small{color:#aaa;font-size:.95em;font-weight:400}
+.relief-pop{font-size:.75rem}
+.relief-pop span:last-child{white-space:nowrap}
+@media(max-width:1100px){
+  .scores.running>div{align-content:space-between}
+  .scores.running strong{width:100%;margin-top:2px}
 }
-
-#landscape p {
-  color: var(--muted);
-  line-height: 1.55;
-  font-size: 1rem;
+@media(max-width:520px){
+  .relief-pop{font-size:.7rem}
+  .relief-plot{margin-top:-8px}
+  .relief-figure figcaption{margin-top:5px}
 }
-
-#landscape .relief-copy {
-  grid-area: copy;
-  align-self: end;
-}
-
-#landscape h2 {
-  color: var(--ink);
-  font: 400 clamp(3rem, min(5.4vw, 8.4vh), 5.7rem)/1.01 var(--serif);
-  letter-spacing: -0.04em;
-  margin: clamp(.8rem, 2vh, 1.3rem) 0;
-}
-
-#landscape h2 em {
-  display: block;
-  color: var(--accent);
-  font-weight: 400;
-}
-
-#landscape .relief-controls {
-  grid-area: controls;
-  align-self: start;
-  border-top: 1px solid var(--line);
-  padding-top: clamp(.55rem,1.6vh,1rem);
-  margin-top: clamp(1rem,2.5vh,1.5rem);
-}
-
-#landscape .relief-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-#landscape .relief-controls button {
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-  font: 500 clamp(.875rem,1.15vw,1rem) var(--sans);
-  min-height: 44px;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.45rem 0.5rem;
-  transition: background 0.16s, color 0.16s, border-color 0.16s;
-}
-
-#landscape .relief-controls button:focus-visible, #landscape input:focus-visible, #landscape canvas:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
-
-#landscape .relief-controls button:hover:enabled {
-  border-color: var(--ink);
-}
-
-#landscape .relief-controls button:disabled {
-  opacity: 0.46;
-  cursor: default;
-}
-
-#landscape .relief-controls .relief-reset {
-  color: var(--muted);
-  font-size: 0.9rem;
-  border: none;
-  padding: 0;
-  min-height: 32px;
-}
-
-#landscape .relief-controls .relief-reset:hover {
-  color: var(--ink);
-}
-
-#landscape #habitat {
-  width: 100%;
-  height: 24px;
-  cursor: pointer;
-  margin: 0.25rem 0 0;
-  appearance: none;
-  background: transparent;
-  display: block;
-  accent-color: var(--accent);
-}
-
-#landscape #habitat::-webkit-slider-runnable-track {
-  height: 3px;
-  border-radius: 5px;
-  background: linear-gradient(90deg, var(--accent), var(--creek));
-}
-
-#landscape #habitat::-webkit-slider-thumb {
-  appearance: none;
-  height: 15px;
-  width: 15px;
-  border-radius: 50%;
-  background: var(--ink);
-  border: 2px solid #142025;
-  box-shadow: 0 0 0 1px var(--ink);
-  margin-top: -6px;
-}
-
-#landscape #habitat::-moz-range-track {
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--creek));
-}
-
-#landscape .relief-endpoints {
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-#landscape .relief-readout, #landscape .relief-actions {
-  display: grid;
-  gap: clamp(.45rem, .8vw, .75rem);
-}
-
-#landscape .relief-readout {
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  margin: clamp(.85rem, 2vh, 1.4rem) 0 .85rem;
-}
-
-#landscape .relief-controls .relief-pop {
-  --tint: var(--accent);
-  font-size: 0.875rem;
-  color: var(--muted);
-  font-weight: 400;
-  gap: .35rem;
-  justify-content: space-around;
-  text-align: left;
-  padding: .45rem .65rem;
-}
-
-#landscape .relief-pop canvas {
-  flex: 0 0 auto;
-  width: 2.65rem;
-  height: 2.65rem;
-}
-
-#landscape .relief-controls .relief-pop:nth-child(2) {
-  --tint: var(--creek);
-}
-
-#landscape .relief-controls .relief-pop[aria-pressed=true] {
-  border-color: var(--tint);
-  background: color-mix(in srgb, var(--tint) 6%, transparent);
-  color: var(--ink);
-}
-
-#landscape .relief-pop span:first-child {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  border-radius: 50%;
-  width: 1.28rem;
-  height: 1.28rem;
-  color: #0a1015;
-  background: var(--tint);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-#landscape .relief-pop strong {
-  display: block;
-  font: 500 1rem/1.4 ui-monospace, Consolas, monospace;
-  color: var(--ink);
-}
-
-#landscape .relief-actions {
-  grid-template-columns: minmax(0,1.12fr) minmax(0,.62fr) minmax(0,1fr);
-}
-
-#landscape .relief-controls .relief-run {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #090e13;
-  font-weight: 600;
-}
-
-#landscape .relief-controls .relief-run:hover:enabled {
-  background: #ffd3ad;
-  border-color: #ffd3ad;
-}
-
-#landscape .relief-outcome {
-  margin-top: clamp(.8rem,1.9vh,1.15rem);
-  min-height: 4.65em;
-}
-
-#landscape .relief-figure {
-  grid-area: graphic;
-  text-align: center;
-  color: var(--muted);
-  width: 100%;
-  justify-self: center;
-}
-
-#landscape .relief-plot {
-  width: 100%;
-  aspect-ratio: 1 / .742;
-  position: relative;
-}
-
-#landscape .relief-plot canvas {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  inset: 0;
-}
-
-#landscape canvas[tabindex] {
-  cursor: crosshair;
-  touch-action: manipulation;
-}
-
-#landscape figcaption {
-  font-size: 1rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-  line-height: 1.45;
-  margin: 0 0 0.35rem;
-}
-
-#landscape .relief-figure p {
-  font-size: .94rem;
-}
-
-#landscape .relief-figure .relief-caveat {
-  font-size: .875rem;
-  margin-top: .2rem;
-}
-
-@media (min-width: 821px) {
-  #landscape .relief-figure {
-    max-width: max(558px, calc(116vh - 164px));
-  }
-}
-
-@media (min-width: 821px) and (max-height: 790px) {
-  #landscape:not([hidden]) {
-    padding: 1.2rem 0;
-  }
-  #landscape p {
-    line-height: 1.46;
-  }
-  #landscape .relief-outcome {
-    min-height: 4.38em;
-  }
-}
-
-@media (max-width: 820px) {
-  #landscape:not([hidden]) {
-    width: min(90%, 610px);
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "copy" "graphic" "controls";
-    padding: 1.8rem 0;
-  }
-
-  #landscape h2 {
-    font-size: clamp(2.6rem, 9vw, 4rem);
-  }
-
-  #landscape h2 em {
-    display: inline;
-  }
-
-  #landscape .relief-figure {
-    max-width: 100%;
-    margin: .35rem 0 0;
-  }
-
-  #landscape .relief-outcome {
-    min-height: 0;
-  }
-}
-
-@media (max-width: 380px) {
-  #landscape .relief-controls .relief-pop, #landscape .relief-actions button {
-    padding: 0.35rem;
-  }
-  #landscape .relief-pop canvas {
-    width: 2.15rem;
-    height: 2.15rem;
-  }
+@media(max-width:385px){
+  .relief-pop canvas{width:37px}
+  .relief-actions svg{display:none}
 }

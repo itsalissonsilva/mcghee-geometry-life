@@ -1,5 +1,4 @@
-// The map and the landscape use the same coordinate pair for each family.
-// The third parameter stays fixed in these two-dimensional slices.
+// Each form map varies two parameters and holds the third one fixed.
 const Bio=(()=>{
   const groups={
     shell:{
@@ -50,7 +49,7 @@ const Bio=(()=>{
       mapTitle:'Plant <em>forms</em>',
       mapText:'Each new fork rotates by 55°. Move right to open the forks or up to make the shoots more likely to branch again.',
       key:'Example plants',
-      help:'Compare the number of gold capsules with their average height. Each plant starts with a main stem one unit tall.',
+      help:'Compare the number of spore capsules with their average height. Each plant starts with a main stem one unit tall.',
       examples:[
         ['Single fork',25,0,'With no further branching, the two shoots of the first fork each carry one capsule.'],
         ['Tall shoots',12,.95,'Narrow forks keep most shoots close to vertical. Spores released higher up have farther to fall and can travel farther in the wind.'],
