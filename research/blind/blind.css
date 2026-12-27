@@ -9,11 +9,11 @@
 #ab-reveal{padding:12px 20px;font-weight:500}
 #atlas #ab-reveal svg{color:currentColor}
 #ab-reveal[aria-expanded=true]{background:#171717;color:#eee;border-color:#666}
-.ab-toolbar{padding:15px 0;border-top:var(--stroke)}
-.ab-switch{display:flex;gap:4px;padding:3px;border:var(--stroke);border-radius:32px}
-.ab-switch button{padding:7px 16px;font-size:.89rem;white-space:nowrap;border-radius:32px;color:#bbb}
-.ab-switch button[aria-pressed=true]{background:#282828;color:white;box-shadow:inset 0 0 0 1px #ffffff26}
-.ab-switch button:hover,.ab-tool:hover,#ab-find button:hover{background:#181818;color:white}
+.ab-toolbar{padding:15px 0;border-top:1px solid #ffffff33;flex-wrap:wrap}
+.ab-switch{display:flex;gap:4px;padding:3px;border:1px solid #ffffff33;border-radius:32px}
+.ab-switch :is(button,a){display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:7px 16px;font-size:.89rem;white-space:nowrap;border-radius:32px;color:#bbb}
+.ab-switch :is([aria-pressed=true],[aria-current=page]){background:#282828;color:white;box-shadow:inset 0 0 0 1px #ffffff26}
+.ab-switch :is(button,a):hover,.ab-tool:hover,#ab-find button:hover{background:#181818;color:white}
 #atlas select{min-width:0;background:#0c0c0c;color:#eee;border:var(--stroke);border-radius:8px;font:inherit;padding:7px 9px;cursor:pointer;max-width:100%}
 #atlas select:hover{border-color:#888}
 .ab-filter,.ab-refrow,.ab-axes{font-size:.9rem}
@@ -90,8 +90,8 @@
 #atlas .ab-axes select{padding-inline:4px}
 .ab-caption{font-size:.75rem}
 #ab-gallery button span{flex-direction:column;font-size:.79rem}
-.ab-filter,.ab-switch button{font-size:.82rem}
-.ab-switch button{padding:6px 10px}
+.ab-filter,.ab-switch :is(button,a){font-size:.82rem}
+.ab-switch :is(button,a){padding:6px 10px}
 .ab-map{padding-right:15px}
 .ab-inspector{padding-left:15px}
 .ab-toolbar,.ab-filter{gap:8px}
@@ -118,7 +118,7 @@
 .ab-head{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:15px}
 #atlas h1{font-size:2.45rem}
 .ab-toolbar{align-items:stretch;flex-direction:column;gap:12px;padding-block:12px}
-.ab-switch button{flex:1}.ab-filter{justify-content:space-between}
+.ab-switch :is(button,a){flex:1;padding-inline:5px}.ab-filter{justify-content:space-between}
 #atlas #ab-filter{max-width:50%}
 .ab-main{display:block}
 .ab-map{padding:13px 0;border-right:0;border-bottom:var(--stroke)}
@@ -131,4 +131,8 @@
 .ab-readout{display:block;margin:20px 0}
 .ab-readout>div+div{margin-top:25px}
 .ab-prose{columns:1}
+}
+@media(max-width:430px){
+.ab-switch{gap:1px}
+.ab-switch :is(button,a){font-size:clamp(.69rem,3.05vw,.82rem);padding-inline:2px;white-space:normal;text-align:center}
 }

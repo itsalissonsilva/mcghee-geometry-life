@@ -1,0 +1,108 @@
+<div class="pg-head">
+  <div><h1 id="pg-title">Growth <em>clusters</em></h1><p id="pg-summary"></p></div>
+  <div class="pg-line pg-actions">
+    <button class="pill filled" id="pg-reveal" aria-expanded="false" aria-controls="pg-revealed">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span>Reveal shape tests</span>
+    </button>
+  </div>
+</div>
+<div class="ab-toolbar">
+  <div class="ab-switch" role="group" aria-label="Research view">
+    <a href="#research/atlas">Extended · 3,000</a>
+    <a href="#research/atlas/all">All · 299,008</a>
+    <a href="#research/paired" aria-current="page">Growth clusters</a>
+  </div>
+</div>
+<div id="pg-error" role="status" hidden></div>
+<div class="pg-columns">
+  <div class="pg-left">
+    <div class="pg-spread pg-bar">
+      <div class="pg-tabs" id="pg-tabs" role="group" aria-label="Browse forms">
+        <button data-tab="groups" aria-pressed="true">Clusters</button>
+        <button data-tab="variants" aria-pressed="false">Variants</button>
+        <button data-tab="map" aria-pressed="false">Trait map</button>
+        <button data-tab="rank" aria-pressed="false" hidden>Ranked</button>
+      </div>
+      <div id="pg-type" class="pg-tabs" role="group" aria-label="Geometric test" hidden>
+        <button data-target="crab">Crab-like</button><button data-target="human">Human-like</button>
+      </div>
+      <span id="pg-legend">Representatives · runs</span>
+    </div>
+    <div id="pg-revealed" hidden><div id="pg-totals"></div></div>
+    <div class="pg-spread pg-filters" id="pg-filters" hidden>
+      <select id="pg-filter" aria-label="Limit to cluster"></select>
+      <select id="pg-combo" aria-label="Mechanism combination"></select>
+    </div>
+    <div class="pg-grid" id="pg-board"></div>
+    <div id="pg-projection" hidden>
+      <div class="pg-line pg-axes">
+        <label>X <select id="pg-x"></select></label>
+        <label>Y <select id="pg-y"></select></label>
+        <button id="pg-home">Reset</button>
+      </div>
+      <canvas id="pg-map"></canvas>
+    </div>
+    <div class="pg-spread pg-foot">
+      <span id="pg-context" aria-live="polite"></span>
+      <div id="pg-paging" class="pg-line" hidden>
+        <button aria-label="Previous results" id="pg-before">←</button>
+        <button aria-label="Next results" id="pg-after">→</button>
+      </div>
+    </div>
+  </div>
+  <div class="pg-right">
+    <div class="pg-spread pg-bar">
+      <form class="pg-line" id="pg-find">
+        <label for="pg-id">Run</label><input required type="number" id="pg-id" min="1" max="299008" step="1" aria-label="Run number"><button aria-label="Go to run" type="submit">↗</button>
+      </form>
+      <div class="pg-line">
+        <div class="pg-tabs" id="pg-render" role="group" aria-label="Rendering">
+          <button aria-pressed="true" data-render="surface">Surface</button>
+          <button aria-pressed="false" data-render="skeleton">Skeleton</button>
+        </div>
+        <button aria-label="Reset orientation" id="pg-reset" title="Reset orientation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="pg-scene">
+      <canvas id="pg-form" aria-label="Growth form. Drag to rotate, scroll while focused to zoom, or use the arrow keys."></canvas>
+      <span id="pg-caption"></span><span id="pg-modelhint">Drag to rotate</span>
+    </div>
+    <div class="pg-line pg-timeline">
+      <button id="pg-play" aria-label="Play growth">▶</button>
+      <input id="pg-time" type="range" min="0" max="100" value="100" aria-label="Growth time">
+      <output for="pg-time" id="pg-value">100%</output>
+    </div>
+    <div class="pg-spread pg-draw"><span id="pg-draw"></span><button id="pg-shuffle">Random run ↗</button></div>
+    <div class="pg-flags" id="pg-flags" role="group" aria-label="Switch mechanisms on this draw"></div>
+    <div id="pg-report" hidden></div>
+  </div>
+</div>
+<div class="pg-spread pg-title">
+  <h2 id="pg-more"></h2><div class="pg-line"><button id="pg-center">Representative</button><button id="pg-mix">Resample ↻</button></div>
+</div>
+<div class="pg-strip" id="pg-samples"></div>
+<details>
+  <summary>Selected program and measurements</summary>
+  <div class="pg-spread pg-info"><span id="pg-spec"></span><button class="pill" id="pg-json">Save JSON ↓</button></div>
+  <div id="pg-measures"></div>
+  <pre id="pg-code"></pre>
+</details>
+<details>
+  <summary>How I generated and grouped the forms</summary>
+  <div class="pg-text">
+    <p>I drew 18,688 programs with between two and four rules, then ran each program with all 16 combinations of four mechanisms. Every stem follows a local frame, grows in steps and can start another stem. The switches under the model replay the same draw with different mechanisms enabled. Variants shows all 16 from one angle, scaled individually to fit.</p>
+    <p>Reflection mirrors an entire side branch and its descendants. Repetition places copies at regular intervals, with inherited changes in angle. Regions divide a stem into zones with different lengths, widths, bending and branching. Expansion thickens parts of each stem. When distant sites on different stems overlap, the deepest contact between those stems becomes a join. Dashed lines mark joins in the skeleton.</p>
+    <p id="pg-method"></p>
+    <p>Each tile shows the run nearest its cluster mean. The strip shows other members sampled from that cluster. On the map each point represents one completed run, and bright areas contain more runs. Select a point, scroll to zoom and drag to pan. Different programs can make the same shape.</p>
+    <p>Measurements include principal spreads, turning, distance traveled, branching and changes in thickness. Reflection compares each site to the nearest reflected site across the seed’s central plane. Free ends count tips without joins. Radius concentration and volume balance use the cube of each radius as a weight. Radial spread measures dispersion about the center, and junction span measures the spread of branching sites. All measurements use the final form.</p>
+    <p id="pg-seal"></p>
+  </div>
+</details>
+<details id="pg-audit-info" hidden>
+  <summary>How to read the shape tests</summary>
+  <div class="pg-text" id="pg-notes"></div>
+</details>
+<div class="pg-line pg-links"><a href="#research/atlas">First blind search ↗</a><a href="#research/plant/0/64">Trace fitting ↗</a><a href="#research/8579187/7">Lattice census ↗</a></div>

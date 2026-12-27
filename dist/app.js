@@ -526,19 +526,19 @@ function href(page,kind){
 function openResearch(page){
   const el=$('#'+page)
   const [file,open]={
-    atlas:['blind','openAtlas'],research:['census','openCensus'],recovery:['recovery','openRecovery']
+    paired:['paired','openPaired'],atlas:['blind','openAtlas'],research:['census','openCensus'],recovery:['recovery','openRecovery']
   }[page]
   const show=()=>{
     if(el.hidden)return
     window[open]()
-    if(page!=='atlas'&&!el.querySelector('.gr-back'))el.insertAdjacentHTML('afterbegin','<a class="gr-back" href="#research">← Blind search</a>')
+    if(page!=='paired'&&page!=='atlas'&&!el.querySelector('.gr-back'))el.insertAdjacentHTML('afterbegin','<a class="gr-back" href="#research">← Growth clusters</a>')
   }
   if(window[open])return show()
   if(el.dataset.loading)return
   el.dataset.loading='true'
   el.textContent='Loading experiment…'
   const script=document.createElement('script')
-  script.src='research/'+file+'.js'
+  script.src='research/'+file+'.js'+(page==='atlas'||page==='paired'?'?v=3':'')
   script.onload=show
   script.onerror=()=>{
     delete el.dataset.loading
@@ -578,7 +578,7 @@ function route(){
   hideTips()
   cancelAnimationFrame(mapFrame)
   const page=section!=='research'?section:/^\d+$/.test(second)?'research':
-    ['plant','shell','bryo','recovery'].includes(second)?'recovery':'atlas'
+    ['plant','shell','bryo','recovery'].includes(second)?'recovery':second==='atlas'?'atlas':'paired'
   for(const el of all('main>section'))el.hidden=el.id!==page
   chooseFamily(section==='research'?family||'plant':which)
   all('nav a').forEach(a=>{

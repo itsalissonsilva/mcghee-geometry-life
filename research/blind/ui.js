@@ -281,7 +281,7 @@ async function changeStage(value,id,save=true){
   }
   if(token!==request||panel.hidden)return
   stage=value
-  for(const b of el('stage').children)b.setAttribute('aria-pressed',b.dataset.stage===stage)
+  for(const b of el('stage').querySelectorAll('[data-stage]'))b.setAttribute('aria-pressed',b.dataset.stage===stage)
   subset(id,save)
 }
 function download(){
@@ -316,7 +316,7 @@ function setup(){
       syncMap()
     }
   }
-  for(const b of el('stage').children)b.onclick=()=>changeStage(b.dataset.stage,selected.id)
+  for(const b of el('stage').querySelectorAll('[data-stage]'))b.onclick=()=>changeStage(b.dataset.stage,selected.id)
   el('filter').onchange=el('complete').onchange=()=>subset(selected.id)
   el('reveal').onclick=async()=>{
     const on=!active
@@ -382,5 +382,5 @@ window.openAtlas=function(){
   el('complete').checked=false
   if(active)setReferences(false,null,false)
   if(!selected)show(startId,false)
-  changeStage(mode==='screen'||!byId.has(id)?'screen':'extended',id,false)
+  changeStage(raw==='all'||mode==='screen'||!byId.has(id)?'screen':'extended',id,false)
 }

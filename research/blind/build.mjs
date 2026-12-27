@@ -35,7 +35,7 @@ const raw=gunzipSync(read('archive/screen.gz')).toString('base64')
 writeFileSync(path('preview/Research.html'),`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Blind morphospace | The Geometry of Possible Life</title>
-<style>${source('../../dist/style.css')}\n${source('blind.css')}\n#atlas .ab-links{display:none}</style>
+<style>${source('../../dist/style.css')}\n${source('blind.css')}\n#atlas .ab-links,#ab-stage a{display:none}</style>
 </head><body>${icons}<main class="wrap"><section id="atlas" aria-labelledby="ab-title"></section></main>
 <script id="ab-binary" type="application/octet-stream">${raw}</script>
 <script id="ab-offline" type="text/plain">${separate}</script>
