@@ -29,6 +29,8 @@ The generation and clustering script has no import of the two shape tests. The c
 
 The human test accepted run 104208. The central torso score was 0.658 against a floor of 0.65. The crab test accepted run 144076. Its central body score was 0.704 against a floor of 0.70. Each test accepted one run, so increasing those individual floors by 0.01 would leave both tests without a pass. The crab candidate has three pairs of primary branches that fork again. Counting terminal tips overstates the number of independent appendages. Neither screen tests biological function or establishes an evolutionary attractor.
 
+I followed the crab candidate and 35 matched controls through [52,224 perturbation paths](../attractor/README.md) to test whether the forms returned to their starting neighborhoods.
+
 ## Reproduction
 
 Use Node.js 24 on a little-endian host from the repository root.

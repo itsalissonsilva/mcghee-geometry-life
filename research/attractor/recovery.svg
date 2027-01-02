@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 624" role="img" aria-labelledby="title desc">
+<title id="title">Crab-screen recovery after the initial loss</title>
+<desc id="desc">Four disturbance sizes for run 144076. The solid curve counts paths that have returned at least once. The dashed curve counts paths passing at the indicated step.</desc>
+<rect width="880" height="624" fill="white"/>
+<g font-family="Arial, sans-serif" font-size="14" fill="#171717">
+<text x="34" y="36" font-size="23" font-weight="bold">Recovery after losing the crab-like form</text>
+<path d="M35 63h34" stroke="#171717" stroke-width="2" />
+<text x="78" y="68" >Passed again at least once</text>
+<path d="M320 63h34" stroke="#606060" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="363" y="68" >Passing at this step</text>
+<text x="840" y="68" text-anchor="end" fill="#606060">Run 144076</text>
+<text x="36" y="112" font-weight="bold" font-size="17">0.5% perturbation</text>
+<text x="402" y="112" text-anchor="end" fill="#606060">3,192 initial losses</text>
+<path d="M71 291h331" stroke="#d4d4d4"/>
+<text x="61" y="296" text-anchor="end" fill="#606060">0%</text>
+<path d="M71 217.5h331" stroke="#d4d4d4"/>
+<text x="61" y="222.5" text-anchor="end" fill="#606060">15%</text>
+<path d="M71 144h331" stroke="#d4d4d4"/>
+<text x="61" y="149" text-anchor="end" fill="#606060">30%</text>
+<text x="71" y="312" text-anchor="middle" fill="#606060">0</text>
+<text x="153.75" y="312" text-anchor="middle" fill="#606060">8</text>
+<text x="236.5" y="312" text-anchor="middle" fill="#606060">16</text>
+<text x="319.25" y="312" text-anchor="middle" fill="#606060">24</text>
+<text x="402" y="312" text-anchor="middle" fill="#606060">32</text>
+<polyline points="71.00,291.00 81.34,244.03 91.69,219.77 102.03,208.41 112.38,199.82 122.72,193.68 133.06,190.61 143.41,186.77 153.75,184.16 164.09,181.55 174.44,179.25 184.78,178.02 195.13,176.48 205.47,175.10 215.81,173.72 226.16,173.41 236.50,172.95 246.84,172.34 257.19,171.26 267.53,170.19 277.88,168.65 288.22,167.27 298.56,166.96 308.91,166.35 319.25,166.35 329.59,165.74 339.94,165.12 350.28,164.51 360.63,164.05 370.97,163.43 381.31,162.97 391.66,162.51 402.00,161.75" stroke-width="2.5" fill="none" stroke="#171717" />
+<polyline points="71.00,291.00 81.34,244.03 91.69,257.54 102.03,269.51 112.38,274.27 122.72,276.88 133.06,281.18 143.41,281.79 153.75,283.32 164.09,283.48 174.44,284.09 184.78,286.09 195.13,286.55 205.47,286.39 215.81,286.39 226.16,287.78 236.50,287.78 246.84,288.39 257.19,287.01 267.53,286.70 277.88,287.62 288.22,287.62 298.56,287.78 308.91,288.85 319.25,289.16 329.59,288.54 339.94,288.70 350.28,289.62 360.63,289.46 370.97,289.46 381.31,289.16 391.66,288.70 402.00,289.16" stroke-width="2.5" fill="none" stroke="#606060" stroke-dasharray="6 4"/>
+<text x="461" y="112" font-weight="bold" font-size="17">2% perturbation</text>
+<text x="827" y="112" text-anchor="end" fill="#606060">3,981 initial losses</text>
+<path d="M496 291h331" stroke="#d4d4d4"/>
+<text x="486" y="296" text-anchor="end" fill="#606060">0%</text>
+<path d="M496 217.5h331" stroke="#d4d4d4"/>
+<text x="486" y="222.5" text-anchor="end" fill="#606060">15%</text>
+<path d="M496 144h331" stroke="#d4d4d4"/>
+<text x="486" y="149" text-anchor="end" fill="#606060">30%</text>
+<text x="496" y="312" text-anchor="middle" fill="#606060">0</text>
+<text x="578.75" y="312" text-anchor="middle" fill="#606060">8</text>
+<text x="661.5" y="312" text-anchor="middle" fill="#606060">16</text>
+<text x="744.25" y="312" text-anchor="middle" fill="#606060">24</text>
+<text x="827" y="312" text-anchor="middle" fill="#606060">32</text>
+<polyline points="496.00,291.00 506.34,281.89 516.69,275.37 527.03,268.97 537.38,264.66 547.72,260.35 558.06,257.03 568.41,254.44 578.75,252.23 589.09,250.51 599.44,248.29 609.78,247.43 620.13,245.95 630.47,245.21 640.81,243.98 651.16,243.00 661.50,242.14 671.84,241.27 682.19,240.29 692.53,239.80 702.88,239.43 713.22,238.81 723.56,237.95 733.91,237.09 744.25,236.47 754.59,235.86 764.94,235.73 775.28,235.00 785.63,234.50 795.97,234.26 806.31,233.64 816.66,233.03 827.00,232.66" stroke-width="2.5" fill="none" stroke="#171717" />
+<polyline points="496.00,291.00 506.34,281.89 516.69,282.63 527.03,282.14 537.38,282.51 547.72,282.38 558.06,284.23 568.41,284.85 578.75,285.58 589.09,286.20 599.44,285.95 609.78,287.55 620.13,287.18 630.47,287.55 640.81,287.92 651.16,287.43 661.50,288.05 671.84,289.03 682.19,287.80 692.53,289.52 702.88,289.40 713.22,289.15 723.56,289.15 733.91,288.78 744.25,288.91 754.59,289.52 764.94,289.89 775.28,289.65 785.63,289.40 795.97,290.14 806.31,289.77 816.66,289.03 827.00,288.54" stroke-width="2.5" fill="none" stroke="#606060" stroke-dasharray="6 4"/>
+<text x="36" y="362" font-weight="bold" font-size="17">5% perturbation</text>
+<text x="402" y="362" text-anchor="end" fill="#606060">4,077 initial losses</text>
+<path d="M71 541h331" stroke="#d4d4d4"/>
+<text x="61" y="546" text-anchor="end" fill="#606060">0%</text>
+<path d="M71 467.5h331" stroke="#d4d4d4"/>
+<text x="61" y="472.5" text-anchor="end" fill="#606060">15%</text>
+<path d="M71 394h331" stroke="#d4d4d4"/>
+<text x="61" y="399" text-anchor="end" fill="#606060">30%</text>
+<text x="71" y="562" text-anchor="middle" fill="#606060">0</text>
+<text x="153.75" y="562" text-anchor="middle" fill="#606060">8</text>
+<text x="236.5" y="562" text-anchor="middle" fill="#606060">16</text>
+<text x="319.25" y="562" text-anchor="middle" fill="#606060">24</text>
+<text x="402" y="562" text-anchor="middle" fill="#606060">32</text>
+<polyline points="71.00,541.00 81.34,540.40 91.69,540.04 102.03,539.44 112.38,539.08 122.72,538.24 133.06,537.39 143.41,536.91 153.75,536.31 164.09,535.95 174.44,535.59 184.78,535.11 195.13,534.63 205.47,534.39 215.81,533.79 226.16,533.31 236.50,532.95 246.84,532.47 257.19,532.23 267.53,532.11 277.88,531.75 288.22,531.51 298.56,531.26 308.91,531.02 319.25,530.78 329.59,530.30 339.94,530.18 350.28,529.82 360.63,529.34 370.97,528.98 381.31,528.74 391.66,528.62 402.00,528.38" stroke-width="2.5" fill="none" stroke="#171717" />
+<polyline points="71.00,541.00 81.34,540.40 91.69,540.64 102.03,540.28 112.38,540.40 122.72,539.68 133.06,539.80 143.41,539.68 153.75,539.68 164.09,540.04 174.44,539.92 184.78,540.40 195.13,539.80 205.47,540.16 215.81,540.16 226.16,540.04 236.50,540.40 246.84,539.80 257.19,540.40 267.53,540.64 277.88,540.04 288.22,540.04 298.56,540.52 308.91,540.64 319.25,540.40 329.59,540.04 339.94,540.52 350.28,540.16 360.63,540.28 370.97,540.04 381.31,540.28 391.66,540.40 402.00,540.40" stroke-width="2.5" fill="none" stroke="#606060" stroke-dasharray="6 4"/>
+<text x="461" y="362" font-weight="bold" font-size="17">10% perturbation</text>
+<text x="827" y="362" text-anchor="end" fill="#606060">4,094 initial losses</text>
+<path d="M496 541h331" stroke="#d4d4d4"/>
+<text x="486" y="546" text-anchor="end" fill="#606060">0%</text>
+<path d="M496 467.5h331" stroke="#d4d4d4"/>
+<text x="486" y="472.5" text-anchor="end" fill="#606060">15%</text>
+<path d="M496 394h331" stroke="#d4d4d4"/>
+<text x="486" y="399" text-anchor="end" fill="#606060">30%</text>
+<text x="496" y="562" text-anchor="middle" fill="#606060">0</text>
+<text x="578.75" y="562" text-anchor="middle" fill="#606060">8</text>
+<text x="661.5" y="562" text-anchor="middle" fill="#606060">16</text>
+<text x="744.25" y="562" text-anchor="middle" fill="#606060">24</text>
+<text x="827" y="562" text-anchor="middle" fill="#606060">32</text>
+<polyline points="496.00,541.00 506.34,541.00 516.69,541.00 527.03,540.88 537.38,540.76 547.72,540.76 558.06,540.64 568.41,540.64 578.75,540.52 589.09,540.40 599.44,540.40 609.78,539.92 620.13,539.68 630.47,539.56 640.81,539.56 651.16,539.44 661.50,539.44 671.84,539.44 682.19,539.44 692.53,539.32 702.88,538.97 713.22,538.73 723.56,538.61 733.91,538.37 744.25,538.37 754.59,538.13 764.94,538.01 775.28,538.01 785.63,538.01 795.97,538.01 806.31,537.89 816.66,537.65 827.00,537.65" stroke-width="2.5" fill="none" stroke="#171717" />
+<polyline points="496.00,541.00 506.34,541.00 516.69,541.00 527.03,540.88 537.38,540.88 547.72,541.00 558.06,540.88 568.41,540.88 578.75,540.88 589.09,540.88 599.44,541.00 609.78,540.52 620.13,540.40 630.47,540.52 640.81,540.64 651.16,540.40 661.50,540.64 671.84,540.88 682.19,540.76 692.53,540.76 702.88,540.40 713.22,540.64 723.56,540.88 733.91,540.64 744.25,540.64 754.59,540.52 764.94,540.64 775.28,540.40 785.63,540.40 795.97,540.76 806.31,540.40 816.66,540.28 827.00,540.40" stroke-width="2.5" fill="none" stroke="#606060" stroke-dasharray="6 4"/>
+<text x="440" y="602" text-anchor="middle" font-size="16">Random steps since the disturbance</text>
+</g>
+</svg>

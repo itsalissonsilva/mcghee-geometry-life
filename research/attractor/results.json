@@ -1,0 +1,929 @@
+{
+  "blind": "7d8550e5439dd3cf836f86dbf9ca4f7983691402c9ae3b8fcb2087b17d6e9052",
+  "comparison": "82bc60001995a5cd159e1d00f973c4a831e9dae4983a6725f307c9d57e17c9f0",
+  "plan": {
+    "seed": "crab-perturbation-v1",
+    "focal": 144076,
+    "siteTolerance": 5,
+    "shocks": [
+      5,
+      20,
+      50,
+      100
+    ],
+    "step": 10,
+    "steps": 32,
+    "focalTrials": 4096,
+    "controlTrials": 256,
+    "radii": [
+      0.025,
+      0.05,
+      0.1
+    ],
+    "primary": 0.05,
+    "shellUpper": 0.075,
+    "lastSteps": 8
+  },
+  "baseline": {
+    "id": 144076,
+    "sites": 29,
+    "cluster": 14,
+    "v": [
+      251,
+      64,
+      47,
+      231,
+      164,
+      0,
+      14,
+      205,
+      16,
+      69,
+      255,
+      118,
+      169,
+      165,
+      131,
+      201
+    ],
+    "crab": 61700,
+    "score": 0.8829571,
+    "parts": [
+      1,
+      0.6704765,
+      0.704189,
+      0.9230769,
+      1,
+      1
+    ],
+    "pass": true
+  },
+  "controls": [
+    7580,
+    35500,
+    59596,
+    70556,
+    88876,
+    92908,
+    101212,
+    102636,
+    116156,
+    135516,
+    148124,
+    151644,
+    168748,
+    170284,
+    175068,
+    179356,
+    191964,
+    198300,
+    199020,
+    199484,
+    209564,
+    214764,
+    217580,
+    223132,
+    232780,
+    233740,
+    244476,
+    249708,
+    252812,
+    254300,
+    268268,
+    279916,
+    285532,
+    294508,
+    295852
+  ],
+  "trajectories": 52224,
+  "measurements": 1723392,
+  "unchanged": 0,
+  "byShock": [
+    {
+      "shock": 5,
+      "crab": {
+        "n": 4096,
+        "unchanged": 0,
+        "initialPass": 904,
+        "failures": [
+          0,
+          1401,
+          2845,
+          12,
+          11,
+          0,
+          11
+        ],
+        "lost": 3192,
+        "returned": 842,
+        "atEnd": 12,
+        "lastEight": 0,
+        "alwaysPass": 0,
+        "firstReturns": [
+          306,
+          158,
+          74,
+          56,
+          40,
+          20,
+          25,
+          17,
+          17,
+          15,
+          8,
+          10,
+          9,
+          9,
+          2,
+          3,
+          4,
+          7,
+          7,
+          10,
+          9,
+          2,
+          4,
+          0,
+          4,
+          4,
+          4,
+          3,
+          4,
+          3,
+          3,
+          5
+        ],
+        "passingAfterLoss": [
+          306,
+          218,
+          140,
+          109,
+          92,
+          64,
+          60,
+          50,
+          49,
+          45,
+          32,
+          29,
+          30,
+          30,
+          21,
+          21,
+          17,
+          26,
+          28,
+          22,
+          22,
+          21,
+          14,
+          12,
+          16,
+          15,
+          9,
+          10,
+          10,
+          12,
+          15,
+          12
+        ]
+      },
+      "distances": [
+        {
+          "radius": 0.025,
+          "outside": 0,
+          "returned": 0,
+          "atEnd": 0,
+          "delta1": null,
+          "delta32": null
+        },
+        {
+          "radius": 0.05,
+          "outside": 0,
+          "returned": 0,
+          "atEnd": 0,
+          "delta1": null,
+          "delta32": null
+        },
+        {
+          "radius": 0.1,
+          "outside": 0,
+          "returned": 0,
+          "atEnd": 0,
+          "delta1": null,
+          "delta32": null
+        }
+      ],
+      "shell": {
+        "n": 0,
+        "returned": 0,
+        "atEnd": 0,
+        "d0": null,
+        "delta1": null,
+        "delta32": null,
+        "se32": null
+      },
+      "controlShell": {
+        "n": 8,
+        "returned": 7,
+        "atEnd": 0,
+        "d0": 0.0518589,
+        "delta1": -0.0001824,
+        "delta32": 0.0324959,
+        "se32": 0.001357
+      },
+      "controlMedians": {
+        "controls": 1,
+        "medianN": 8,
+        "medianReturn": 0.875,
+        "medianEnd": 0,
+        "medianDelta1": -0.0001824,
+        "medianDelta32": 0.0324959
+      },
+      "controls": {
+        "n": 8960,
+        "crabVisits": 0,
+        "focalVisits": 0
+      },
+      "wilson95": {
+        "initialPass": [
+          0.2082675,
+          0.2336622
+        ],
+        "returned": [
+          0.2487872,
+          0.2793496
+        ],
+        "atEnd": [
+          0.0021519,
+          0.0065599
+        ],
+        "lastEight": [
+          0,
+          0.001202
+        ]
+      }
+    },
+    {
+      "shock": 20,
+      "crab": {
+        "n": 4096,
+        "unchanged": 0,
+        "initialPass": 115,
+        "failures": [
+          5,
+          3278,
+          3047,
+          3105,
+          2223,
+          329,
+          2835
+        ],
+        "lost": 3981,
+        "returned": 474,
+        "atEnd": 20,
+        "lastEight": 0,
+        "alwaysPass": 0,
+        "firstReturns": [
+          74,
+          53,
+          52,
+          35,
+          35,
+          27,
+          21,
+          18,
+          14,
+          18,
+          7,
+          12,
+          6,
+          10,
+          8,
+          7,
+          7,
+          8,
+          4,
+          3,
+          5,
+          7,
+          7,
+          5,
+          5,
+          1,
+          6,
+          4,
+          2,
+          5,
+          5,
+          3
+        ],
+        "passingAfterLoss": [
+          74,
+          68,
+          72,
+          69,
+          70,
+          55,
+          50,
+          44,
+          39,
+          41,
+          28,
+          31,
+          28,
+          25,
+          29,
+          24,
+          16,
+          26,
+          12,
+          13,
+          15,
+          15,
+          18,
+          17,
+          12,
+          9,
+          11,
+          13,
+          7,
+          10,
+          16,
+          20
+        ]
+      },
+      "distances": [
+        {
+          "radius": 0.025,
+          "outside": 877,
+          "returned": 621,
+          "atEnd": 65,
+          "delta1": 0.0011327,
+          "delta32": 0.0389191
+        },
+        {
+          "radius": 0.05,
+          "outside": 63,
+          "returned": 57,
+          "atEnd": 16,
+          "delta1": -0.00067,
+          "delta32": 0.0209824
+        },
+        {
+          "radius": 0.1,
+          "outside": 0,
+          "returned": 0,
+          "atEnd": 0,
+          "delta1": null,
+          "delta32": null
+        }
+      ],
+      "shell": {
+        "n": 63,
+        "returned": 57,
+        "atEnd": 16,
+        "d0": 0.0553677,
+        "delta1": -0.00067,
+        "delta32": 0.0209824,
+        "se32": 0.004116
+      },
+      "controlShell": {
+        "n": 430,
+        "returned": 403,
+        "atEnd": 143,
+        "d0": 0.0608384,
+        "delta1": -0.0041722,
+        "delta32": 0.0043784,
+        "se32": 0.0014168
+      },
+      "controlMedians": {
+        "controls": 14,
+        "medianN": 29.5,
+        "medianReturn": 0.9393939,
+        "medianEnd": 0.3833333,
+        "medianDelta1": -0.0044588,
+        "medianDelta32": 0.0048035
+      },
+      "controls": {
+        "n": 8960,
+        "crabVisits": 0,
+        "focalVisits": 0
+      },
+      "wilson95": {
+        "initialPass": [
+          0.0234426,
+          0.0335941
+        ],
+        "returned": [
+          0.1093705,
+          0.1294951
+        ],
+        "atEnd": [
+          0.0032546,
+          0.0077475
+        ],
+        "lastEight": [
+          0,
+          0.000964
+        ]
+      }
+    },
+    {
+      "shock": 50,
+      "crab": {
+        "n": 4096,
+        "unchanged": 0,
+        "initialPass": 19,
+        "failures": [
+          13,
+          3819,
+          2491,
+          3516,
+          2633,
+          1775,
+          3641
+        ],
+        "lost": 4077,
+        "returned": 105,
+        "atEnd": 5,
+        "lastEight": 0,
+        "alwaysPass": 0,
+        "firstReturns": [
+          5,
+          3,
+          5,
+          3,
+          7,
+          7,
+          4,
+          5,
+          3,
+          3,
+          4,
+          4,
+          2,
+          5,
+          4,
+          3,
+          4,
+          2,
+          1,
+          3,
+          2,
+          2,
+          2,
+          2,
+          4,
+          1,
+          3,
+          4,
+          3,
+          2,
+          1,
+          2
+        ],
+        "passingAfterLoss": [
+          5,
+          3,
+          6,
+          5,
+          11,
+          10,
+          11,
+          11,
+          8,
+          9,
+          5,
+          10,
+          7,
+          7,
+          8,
+          5,
+          10,
+          5,
+          3,
+          8,
+          8,
+          4,
+          3,
+          5,
+          8,
+          4,
+          7,
+          6,
+          8,
+          6,
+          5,
+          5
+        ]
+      },
+      "distances": [
+        {
+          "radius": 0.025,
+          "outside": 3616,
+          "returned": 932,
+          "atEnd": 117,
+          "delta1": 0.0006462,
+          "delta32": 0.0142237
+        },
+        {
+          "radius": 0.05,
+          "outside": 2361,
+          "returned": 1313,
+          "atEnd": 447,
+          "delta1": -0.0000767,
+          "delta32": 0.0026389
+        },
+        {
+          "radius": 0.1,
+          "outside": 541,
+          "returned": 482,
+          "atEnd": 266,
+          "delta1": -0.0018683,
+          "delta32": -0.0191529
+        }
+      ],
+      "shell": {
+        "n": 952,
+        "returned": 676,
+        "atEnd": 216,
+        "d0": 0.0621066,
+        "delta1": 0.0017543,
+        "delta32": 0.0189646,
+        "se32": 0.0011179
+      },
+      "controlShell": {
+        "n": 1561,
+        "returned": 1189,
+        "atEnd": 474,
+        "d0": 0.0605094,
+        "delta1": -0.0003167,
+        "delta32": 0.0050291,
+        "se32": 0.0006528
+      },
+      "controlMedians": {
+        "controls": 33,
+        "medianN": 41,
+        "medianReturn": 0.7571429,
+        "medianEnd": 0.3207547,
+        "medianDelta1": -0.0004104,
+        "medianDelta32": 0.0047518
+      },
+      "controls": {
+        "n": 8960,
+        "crabVisits": 0,
+        "focalVisits": 0
+      },
+      "wilson95": {
+        "initialPass": [
+          0.0029717,
+          0.0072339
+        ],
+        "returned": [
+          0.0213202,
+          0.0310811
+        ],
+        "atEnd": [
+          0.000524,
+          0.0028679
+        ],
+        "lastEight": [
+          0,
+          0.0009413
+        ]
+      }
+    },
+    {
+      "shock": 100,
+      "crab": {
+        "n": 4096,
+        "unchanged": 0,
+        "initialPass": 2,
+        "failures": [
+          289,
+          3992,
+          2574,
+          3826,
+          3170,
+          2565,
+          3966
+        ],
+        "lost": 4094,
+        "returned": 28,
+        "atEnd": 5,
+        "lastEight": 1,
+        "alwaysPass": 0,
+        "firstReturns": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          4,
+          2,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          3,
+          2,
+          1,
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          1,
+          2,
+          0
+        ],
+        "passingAfterLoss": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          4,
+          5,
+          4,
+          3,
+          5,
+          3,
+          1,
+          2,
+          2,
+          5,
+          3,
+          1,
+          3,
+          3,
+          4,
+          3,
+          5,
+          5,
+          2,
+          5,
+          6,
+          5
+        ]
+      },
+      "distances": [
+        {
+          "radius": 0.025,
+          "outside": 4078,
+          "returned": 170,
+          "atEnd": 19,
+          "delta1": -0.0000479,
+          "delta32": 0.0013172
+        },
+        {
+          "radius": 0.05,
+          "outside": 3715,
+          "returned": 921,
+          "atEnd": 286,
+          "delta1": -0.0003003,
+          "delta32": -0.002023
+        },
+        {
+          "radius": 0.1,
+          "outside": 1939,
+          "returned": 1447,
+          "atEnd": 764,
+          "delta1": -0.0011181,
+          "delta32": -0.0156523
+        }
+      ],
+      "shell": {
+        "n": 761,
+        "returned": 396,
+        "atEnd": 104,
+        "d0": 0.0634742,
+        "delta1": 0.0011926,
+        "delta32": 0.0219539,
+        "se32": 0.001107
+      },
+      "controlShell": {
+        "n": 3007,
+        "returned": 1500,
+        "atEnd": 577,
+        "d0": 0.0620522,
+        "delta1": 0.0003119,
+        "delta32": 0.0068362,
+        "se32": 0.0004053
+      },
+      "controlMedians": {
+        "controls": 35,
+        "medianN": 89,
+        "medianReturn": 0.4848485,
+        "medianEnd": 0.1866667,
+        "medianDelta1": 0.0002874,
+        "medianDelta32": 0.0064944
+      },
+      "controls": {
+        "n": 8960,
+        "crabVisits": 0,
+        "focalVisits": 4
+      },
+      "wilson95": {
+        "initialPass": [
+          0.0001339,
+          0.0017787
+        ],
+        "returned": [
+          0.0047362,
+          0.009867
+        ],
+        "atEnd": [
+          0.0005218,
+          0.002856
+        ],
+        "lastEight": [
+          0.0000431,
+          0.0013824
+        ]
+      }
+    }
+  ],
+  "pooled": {
+    "crab": {
+      "n": 16384,
+      "unchanged": 0,
+      "initialPass": 1040,
+      "failures": [
+        307,
+        12490,
+        10957,
+        10459,
+        8037,
+        4669,
+        10453
+      ],
+      "lost": 15344,
+      "returned": 1449,
+      "atEnd": 42,
+      "lastEight": 1,
+      "alwaysPass": 0,
+      "firstReturns": [
+        385,
+        214,
+        132,
+        95,
+        82,
+        55,
+        50,
+        41,
+        35,
+        36,
+        23,
+        28,
+        18,
+        24,
+        15,
+        13,
+        15,
+        17,
+        13,
+        19,
+        18,
+        12,
+        15,
+        7,
+        15,
+        7,
+        13,
+        11,
+        9,
+        11,
+        11,
+        10
+      ],
+      "passingAfterLoss": [
+        385,
+        289,
+        219,
+        184,
+        173,
+        130,
+        122,
+        106,
+        97,
+        95,
+        69,
+        75,
+        69,
+        65,
+        63,
+        53,
+        44,
+        59,
+        45,
+        48,
+        48,
+        41,
+        38,
+        37,
+        40,
+        31,
+        32,
+        34,
+        27,
+        33,
+        42,
+        42
+      ]
+    },
+    "distances": [
+      {
+        "radius": 0.025,
+        "outside": 8571,
+        "returned": 1723,
+        "atEnd": 201,
+        "delta1": 0.0003657,
+        "delta32": 0.0106098
+      },
+      {
+        "radius": 0.05,
+        "outside": 6139,
+        "returned": 2291,
+        "atEnd": 749,
+        "delta1": -0.0002181,
+        "delta32": 0.000006
+      },
+      {
+        "radius": 0.1,
+        "outside": 2480,
+        "returned": 1929,
+        "atEnd": 1030,
+        "delta1": -0.0012817,
+        "delta32": -0.016416
+      }
+    ],
+    "shell": {
+      "n": 1776,
+      "returned": 1129,
+      "atEnd": 336,
+      "d0": 0.0624536,
+      "delta1": 0.0014276,
+      "delta32": 0.020317,
+      "se32": 0.0007784
+    },
+    "controlShell": {
+      "n": 5006,
+      "returned": 3099,
+      "atEnd": 1194,
+      "d0": 0.0614506,
+      "delta1": -0.0002701,
+      "delta32": 0.0061026,
+      "se32": 0.0003404
+    },
+    "controlMedians": {
+      "controls": 35,
+      "medianN": 141,
+      "medianReturn": 0.601626,
+      "medianEnd": 0.2357143,
+      "medianDelta1": -0.0002349,
+      "medianDelta32": 0.0054063
+    },
+    "controls": {
+      "n": 35840,
+      "crabVisits": 0,
+      "focalVisits": 4
+    }
+  },
+  "jointRecovery": {
+    "outsideAndFailed": 6137,
+    "crab": {
+      "ever": 51,
+      "atEnd": 7,
+      "lastEight": 1
+    },
+    "both": {
+      "ever": 32,
+      "atEnd": 2,
+      "lastEight": 0
+    }
+  },
+  "sha256": {
+    "paths.csv": "157543539b571936e32759016c7234ab00888167e50d9cd54df03603c4465f1c",
+    "probes.csv": "f931e50b387d76008cf33115f5d4248fa2e58065a59832d6d122833e02feb32d",
+    "by-start.csv": "55c4cba9b7ef6d26beb4ba27dbfb41934f8fc1bc0e37c0f7e7e69fc61e2267ef",
+    "recovery.svg": "3283536243dfe29166f2e50de2b9823f45a0408ab473786ab4ab95a7966cc450",
+    "returns.csv": "4ce50d4ee89c058906c6a1cdf83ce405f545485ef5bbfd4f91a904c8bd29ede4"
+  }
+}
